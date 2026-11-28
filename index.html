@@ -435,7 +435,7 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
         <div><dt class="label">홍수 크기</dt><dd>2000년 보고서의 빈도별 홍수량(20~100년)과 그 연장(200년). 한강이 함께 불어나는 경우는 증산교 수위를 13.54m로, 불광천만 불어나는 경우는 보고서의 빈도별 수위로 놓았습니다.</dd></div>
         <div><dt class="label">하천 거칠기</dt><dd>2026년 8월 답사에서 본 갈대, 인공섬, 징검다리를 Cowan 방법(USGS WSP 2339)으로 점수화해 추정했습니다. 단면 평균 0.048로, 2000년 계획값 0.030보다 큽니다.</dd></div>
         <div><dt class="label">지도</dt><dd>국토지리정보원 2025 수치지도. 불광천 중심선에 측점을 맞췄고, 다리 7곳에서 −3~+5m 안으로 맞았습니다. 둑선은 중심선에서 보고서 하천 폭의 절반만큼 떨어뜨려 그렸습니다. 지도에 건물이 비어 있는 곳은 받지 않은 도엽입니다.</dd></div>
-        <div><dt class="label">위험도 등급</dt><dd>둑이 처음 넘치는 홍수 크기로 나눴습니다. 30년 홍수 이하에서 넘치면 매우 위험, 50~80년 홍수면 위험, 100~200년 홍수면 주의, 200년 홍수에도 넘치지 않으면 관심입니다. ‘30년 홍수’는 30년마다 한 번 온다는 뜻이 아니라 해마다 30분의 1 확률로 온다는 뜻이라, 10년 안에 한 번 이상 올 확률(30년 홍수는 약 29%)을 함께 적었습니다. 관심은 안전하다는 뜻이 아닙니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리는 경우에는 넘칠 수 있습니다.</dd></div>
+        <div><dt class="label">위험도 등급</dt><dd>둑이 처음 넘치는 홍수 크기로 나눴습니다. 30년 홍수 이하에서 넘치면 매우 위험, 50~80년 홍수면 위험, 100~200년 홍수면 주의입니다. 200년 홍수에도 넘치지 않더라도 그때 남는 높이가 0.8m보다 적으면 주의로 올렸습니다. 0.8m는 하천설계기준에서 계획홍수량 200~500㎥/s인 하천의 둑이 갖춰야 하는 여유고이고, 불광천 홍수량(268~408㎥/s)이 이 구간에 듭니다. 나머지는 관심입니다. ‘30년 홍수’는 30년마다 한 번 온다는 뜻이 아니라 해마다 30분의 1 확률로 온다는 뜻이라, 10년 안에 한 번 이상 올 확률(30년 홍수는 약 29%)을 함께 적었습니다. 관심은 안전하다는 뜻이 아닙니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리는 경우에는 넘칠 수 있습니다.</dd></div>
         <div><dt class="label">지금 이곳</dt><dd>고른 둑이 넘치기 시작하는 증산교 수위를 불광천만 불어난 경우의 계산(20~200년 홍수)에서 직선으로 보간해 구하고, 지금 증산교 수위와의 차이를 보여 줍니다. 한강이 함께 불어 증산교 수위가 높아진 경우에는 상류가 이보다 낮게 차므로, 이 값은 실제보다 일찍 경고하는 쪽입니다. 홍수 예보가 아니며, 비가 얼마나 더 올지는 반영하지 않습니다.</dd></div>
         <div><dt class="label">수위 기준</dt><dd>하부도로 통제 9.20m는 2023년 보도, 평소 6.90m는 2021~2022년 관측 화면의 값입니다. 실시간 연결 때 서울시 공개 자료의 통제수위로 바꿉니다.</dd></div>
       </dl>
@@ -496,17 +496,20 @@ function firstOver(bank,k,key){
 }
 /* 위험도 등급: 둑이 처음 넘치는 홍수 크기로 나눈다. 0 관심 · 1 주의 · 2 위험 · 3 매우 위험
    기준(30년 이하 / 50~80년 / 100~200년 / 200년에도 안 넘침)은 10년 안에 한 번 이상 올 확률로
-   29% 이상 / 12~18% / 5~10% / 5% 미만에 해당한다. */
+   29% 이상 / 12~18% / 5~10% / 5% 미만에 해당한다.
+   200년 홍수에도 안 넘치지만 그때 남는 높이가 여유고(FREEBOARD) 미만이면 주의로 올린다.
+   여유고 0.8m: 하천설계기준의 계획홍수량 200~500㎥/s 구간 값. 불광천은 268~408㎥/s. */
+const FREEBOARD=0.8;
 const GRADE=[
-  {n:'관심', c:'#8C8A83', span:'200년 홍수에도 안 넘침'},
-  {n:'주의', c:'#9C7220', span:'100~200년 홍수부터 넘침'},
+  {n:'관심', c:'#8C8A83', span:'200년 홍수에도 안 넘치고 여유 0.8m 이상'},
+  {n:'주의', c:'#9C7220', span:'100~200년 홍수부터 넘침, 또는 200년 홍수 때 여유 0.8m 미만'},
   {n:'위험', c:'#B4562F', span:'50~80년 홍수부터 넘침'},
   {n:'매우 위험', c:'#7E271B', span:'30년 홍수 이하부터 넘침'}];
 const NOCOL=GRADE[0].c;
-function gradeOf(r){if(r.f===undefined)return 0;const T=+F[r.f];return T<=30?3:T<=80?2:1}
+function gradeOf(r){if(r.f===undefined)return r.min<FREEBOARD?1:0;const T=+F[r.f];return T<=30?3:T<=80?2:1}
 function colOf(r){const g=gradeOf(r);return g?GRADE[g].c:NOCOL}
 const p10=T=>Math.round((1-Math.pow(1-1/T,10))*100);  // 10년 안에 한 번 이상 올 확률(%)
-const overTxt=r=>r.f!==undefined?`${F[r.f]}년 홍수부터 넘침`:`200년 홍수 때 물까지 ${f2(r.min)}m`;
+const overTxt=r=>r.f!==undefined?`${F[r.f]}년 홍수부터 넘침`:`200년 홍수 때 물까지 ${f2(r.min)}m${r.min<FREEBOARD?` (여유 ${FREEBOARD}m 미만)`:''}`;
 /* 이 둑이 넘치기 시작하는 증산교 수위. 불광천만 불어난 경우(OWN)의 계산을 직선 보간.
    {h} 범위 안에서 넘침 · {below} 20년 홍수 수위에서 이미 넘침 · {none} 200년 홍수 수위까지 안 넘침 */
 function overStage(bank,k){
@@ -541,7 +544,9 @@ function renderSpot(){
   if(main.r.f!==undefined){const T=+F[main.r.f];
     $('vTail').innerHTML=`<b>${T}년 홍수</b>부터 넘칩니다. ${T}년마다 한 번 오는 홍수가 아니라, 해마다 ${T}분의 1 확률로 올 수 있는 홍수입니다. 앞으로 10년 안에 한 번 이상 올 확률은 <b>약 ${p10(T)}%</b>입니다.`;
   }else{
-    $('vTail').innerHTML=`200년 홍수에도 넘치지 않는 것으로 계산됐고, 그때 물까지 <b>${f2(main.r.min)}m</b> 남습니다. 안전하다는 뜻은 아닙니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리면 달라질 수 있습니다.`;
+    $('vTail').innerHTML=`200년 홍수에도 넘치지 않는 것으로 계산됐고, 그때 물까지 <b>${f2(main.r.min)}m</b> 남습니다. `+
+      (gi?`하천 둑이 갖춰야 할 여유 높이 ${FREEBOARD}m보다 적어 주의로 나눴습니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리면 넘칠 수 있습니다.`
+         :`안전하다는 뜻은 아닙니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리면 달라질 수 있습니다.`);
   }
   $('vCond').textContent=`${spot.side?'':sideName(main.b)+' 둑 · '}지금 하천 상태 · ${mcond==='han'?'한강도 함께 불어날 때':'불광천만 불어날 때'}`;
   const li=[];
@@ -646,10 +651,12 @@ function drawMap(){
   // 둑
   const res={L:S.map((_,k)=>firstOver('L',k,key)),R:S.map((_,k)=>firstOver('R',k,key))};
   ctx.lineCap='round'; ctx.lineJoin='round';
-  for(const side of ['L','R']){
+  // 등급이 낮은 것부터 그려 높은 등급이 위에 오게. 굵기도 등급에 따라(관심 가는 선 · 주의 보통 · 위험 굵게 · 매우 위험 가장 굵게)
+  const base=Math.max(3.2,Math.min(7,s*6)), WK=[0,0.7,1.2,1.6];
+  for(let g=0;g<GRADE.length;g++) for(const side of ['L','R']){
     for(let i=0;i<BK.length-1;i++){
-      const r=res[side][BK[i].k], c=colOf(r), hot=r.f!==undefined;
-      ctx.strokeStyle=c; ctx.lineWidth=(hot?Math.max(3.2,Math.min(7,s*6)):1.4)/s;
+      const r=res[side][BK[i].k]; if(gradeOf(r)!==g) continue;
+      ctx.strokeStyle=colOf(r); ctx.lineWidth=(g?base*WK[g]:1.4)/s;
       ctx.beginPath(); ctx.moveTo(...BK[i][side]); ctx.lineTo(...BK[i+1][side]); ctx.stroke();
     }
   }
