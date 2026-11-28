@@ -44,8 +44,8 @@ h1,h2,h3{margin:0;font-family:var(--f-sans);font-weight:700;letter-spacing:-0.03
 .num{font-variant-numeric:tabular-nums}
 .label{font-family:var(--f-sans);font-size:12.5px;letter-spacing:-0.005em;color:var(--ink-2);font-weight:600}
 .label .no{font-family:var(--f-mono);font-weight:500;color:var(--accent);margin-right:10px;letter-spacing:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-@media (max-width:600px){.wrap{padding:0 18px}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 /* 처음 보일 때 아래에서 살짝 올라온다. 순서대로 70ms씩 늦게. 움직임 줄이기 설정이면 끈다. */
@@ -53,19 +53,27 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .js .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;transition:none}}
 
-/* 머리줄 */
-.top{border-bottom:1px solid var(--ink)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--f-sans);font-weight:700;font-size:19px;letter-spacing:-0.04em;line-height:1;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
-.brand svg{width:24px;height:24px;flex:none}
-.top nav{display:flex;gap:20px;flex-wrap:wrap}
-.top nav a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink-2);transition:color .2s}
-.top nav a:hover{color:var(--ink)}
-@media (max-width:600px){.top nav{display:none}}
+/* 머리줄: 로고 · 세 탭 · 수위 연결 상태. 삼성 사이트처럼 맨 위 한 줄에, 스크롤해도 붙어 있게. 모서리는 모두 직각. */
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--ink)}
+.top-in{display:flex;align-items:stretch;gap:48px;min-height:68px}
+.brand{font-family:var(--f-sans);font-weight:800;font-size:20px;letter-spacing:-0.045em;line-height:1;text-decoration:none;display:inline-flex;align-items:center;gap:10px;align-self:center}
+.brand svg{width:26px;height:26px;flex:none}
+.tabs{display:flex;gap:36px}
+.tabs a{display:flex;align-items:center;font-size:16px;font-weight:500;color:var(--ink-2);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+@media (max-width:700px){
+  .top{position:static}
+  .top-in{flex-wrap:wrap;gap:0 12px;min-height:0;padding-top:12px}
+  .brand{order:1}
+  .feed{order:2;font-size:11.5px}
+  .tabs{order:3;flex-basis:100%;gap:0;margin-top:10px}
+  .tabs a{flex:1;justify-content:center;padding:11px 0;font-size:15px}
+}
 /* 수위 연결 상태: demo(시연) · loading · live(실시간) · stale(관측 지연, 갱신 실패) · error(받지 못함) */
-.feed{display:flex;align-items:center;gap:8px;border:1px solid var(--rule-2);padding:5px 11px 5px 10px;color:var(--ink-2);transition:border-color .3s,color .3s}
+.feed{margin-left:auto;align-self:center;display:flex;align-items:center;gap:8px;border:1px solid var(--rule-2);padding:6px 12px 6px 10px;color:var(--ink-2);transition:border-color .3s,color .3s}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);position:relative;flex:none;transition:background .3s}
-.feed[data-state="live"]{color:var(--ink)}
+.feed[data-state="live"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .feed[data-state="live"] .dot{background:var(--accent)}
 .feed[data-state="live"] .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--accent);opacity:0;animation:ping 2.6s var(--ease) infinite}
 .feed[data-state="stale"]{border-color:var(--low);color:var(--low)}
@@ -74,96 +82,127 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .feed[data-state="error"] .dot{background:var(--over)}
 @keyframes ping{0%{transform:scale(.4);opacity:.7}80%,100%{transform:scale(1.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){.feed .dot::after{animation:none}}
+.tabpanel[hidden]{display:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* 첫 화면 */
-.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 40px;padding:44px 0 56px;border-bottom:1px solid var(--rule-2)}
-.hero-text{grid-column:6 / span 7;grid-row:1;display:flex;flex-direction:column;gap:22px;min-width:0}
-.hero-map{grid-column:1 / span 5;grid-row:1;display:flex;flex-direction:column;gap:12px;min-width:0}
-@media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px}
-  .hero-text{display:contents}
-  .hero-map{grid-column:1;grid-row:auto;order:4}
-  #heroLabel{order:1} .hero h1{order:2} .now{order:3} .verdict{order:5} .facts{order:6} .actions{order:7}
-}
-.hero h1{font-size:clamp(28px,3.2vw,40px);line-height:1.25}
-.verdict{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:6px}
-.verdict-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-.big{font-family:var(--f-sans);font-weight:700;font-size:clamp(28px,2.8vw,36px);line-height:1.1;letter-spacing:-0.04em;color:var(--vc,var(--over))}
-.v-key{font-size:17px;font-weight:600;letter-spacing:-0.02em}
+/* 실시간 탭: 제목 + 위치 버튼 / 왼쪽(지금 상태 · 위험도 · 증산교 수위) + 오른쪽 지도 */
+.live{padding-top:40px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px}
+.live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.lh-title{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lh-title .label{font-size:14px;font-weight:500}
+.live-head h1{font-size:clamp(30px,3.4vw,44px);line-height:1.15;font-weight:800;letter-spacing:-0.045em}
+.actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:0}
+.locrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.demo{display:contents}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:0;height:48px;padding:0 20px 0 16px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:background .2s,border-color .2s,transform .15s var(--ease)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-o{display:inline-flex;align-items:center;gap:8px;height:48px;background:var(--bg);color:var(--ink);border:1px solid var(--rule-2);padding:0 16px 0 13px;font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+.btn-o svg{width:15px;height:15px;flex:none;color:var(--accent)}
+.btn-o:hover{border-color:var(--ink)}
+.btn-o:active{transform:translateY(1px)}
+.btn-o[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn-o[aria-pressed="true"] svg{color:#fff}
+.msg{font-size:14px;border-left:2px solid var(--low);padding:2px 0 2px 12px;color:var(--ink)}
+.msg:empty{display:none}
+
+.live-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.live-main{display:flex;flex-direction:column;gap:24px;min-width:0}
+/* 지금 상태: 실시간 증산교 수위와 고른 둑이 넘치는 수위를 묶은 판정. 위험도 등급과 다른 색 체계(안전=물빛). */
+.now{--tc:var(--accent);background:var(--map-bg);border:1px solid var(--ink);box-shadow:inset 6px 0 0 var(--tc);padding:36px 28px 30px 44px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;transition:box-shadow .3s}
+.now[data-tone="ctrl"]{--tc:var(--low)}
+.now[data-tone="flood"]{--tc:var(--flood)}
+.now[data-tone="over"]{--tc:var(--over);border-color:var(--over)}
+.now-text{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0}
+.now-text>.label{font-size:14px;font-weight:600;color:var(--ink)}
+.now-big{display:flex;flex-direction:column;gap:20px}
+.now-state{font-weight:900;font-size:clamp(72px,8vw,120px);line-height:.92;letter-spacing:-0.06em;color:var(--tc);transition:color .3s}
+.now-gap{display:flex;flex-direction:column;gap:4px;font-size:17px;font-weight:500;color:var(--ink-2)}
+.now-gap b{font-size:clamp(40px,4.4vw,60px);font-weight:700;line-height:1;letter-spacing:-0.05em;color:var(--ink)}
+.now-gap small{font-size:.45em;font-weight:500;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.now-say{font-size:15px;font-weight:600;color:var(--tc)}
+.now-say:empty{display:none}
+.now-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2)}
+.now-key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.now-ladder svg{display:block}
+
+.live-sub{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+.verdict{border:1px solid var(--rule-2);padding:24px 26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.verdict>.label{font-size:13.5px}
+.verdict-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.big{font-family:var(--f-sans);font-weight:800;font-size:clamp(28px,2.8vw,36px);line-height:1.1;letter-spacing:-0.045em;color:var(--vc,var(--over))}
+.v-key{font-size:16px;font-weight:700;letter-spacing:-0.02em}
 .big-tail{font-size:14px;color:var(--ink-2);line-height:1.6;display:flex;flex-wrap:wrap;row-gap:2px}
 .big-tail span+span::before{content:"·";margin:0 8px;color:var(--ink-3)}
 .big-tail b{color:var(--ink);font-weight:700}
 /* 위험도 눈금: 관심 → 매우 위험. 미세먼지 등급표처럼 넷 중 어디인지 한눈에. */
 .grades{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-.grades li{font-size:12.5px;font-weight:600;color:var(--ink-3);border-top:4px solid var(--rule);padding-top:6px;transition:border-color .4s var(--ease),color .3s}
+.grades li{font-size:12.5px;font-weight:600;color:var(--ink-3);border-top:5px solid var(--rule);padding-top:6px;transition:border-color .4s var(--ease),color .3s}
 .grades li.on{color:var(--gc);border-top-color:var(--gc)}
-/* 지금 상태: 실시간 증산교 수위와 고른 둑이 넘치는 수위를 묶은 판정. 위험도 등급과 다른 색 체계(안전=물빛). */
-.now{border:1px solid var(--ink);padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg);--tc:var(--accent);box-shadow:inset 5px 0 0 var(--tc);transition:box-shadow .3s}
-.now[data-tone="ctrl"]{--tc:var(--low)}
-.now[data-tone="flood"]{--tc:var(--flood)}
-.now[data-tone="over"]{--tc:var(--over);border-color:var(--over)}
-.now-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
-.now-state{font-weight:700;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-0.05em;color:var(--tc)}
-.now-gap{font-size:16px;font-weight:500;color:var(--ink-2)}
-.now-gap b{font-size:24px;color:var(--ink);font-weight:700;letter-spacing:-0.035em;margin-left:4px}
-.now-say{font-size:13.5px;color:var(--ink-2)}
-.now-say:empty{display:none}
-.meter svg{display:block;width:100%;height:auto;overflow:visible}
-.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-2)}
-.facts li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:7.5em 1fr;gap:12px}
-.facts li .label{padding-top:3px}
-.facts b{font-weight:600}
+.facts{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--rule)}
+.facts li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;display:grid;grid-template-columns:8em 1fr;gap:12px}
+.facts li:last-child{border-bottom:0}
+.facts li .label{padding-top:2px}
+.facts b{font-weight:700}
 .over-t{color:var(--over);font-weight:600}
-.actions{display:flex;flex-direction:column;gap:12px}
-.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:0;padding:13px 20px 13px 16px;font-size:15px;font-weight:600;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;transition:background .2s,border-color .2s,transform .15s var(--ease)}
-.btn svg{width:16px;height:16px;flex:none}
-.btn:hover{background:var(--accent);border-color:var(--accent)}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.6;cursor:wait}
-/* 위치 고르기: 내 위치(검정)와 둘러보기 세 곳(테두리)을 한 줄에. 같은 높이, 같은 모서리. */
-.locrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.locrow .btn,.locrow .btn-o{align-self:stretch;justify-content:flex-start;text-align:left}
-.demo{display:contents}
-.btn-o{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:12px 16px 12px 13px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
-.btn-o svg{width:15px;height:15px;flex:none;color:var(--accent)}
-.btn-o:hover{background:var(--accent-soft)}
-.btn-o:active{transform:translateY(1px)}
-.btn-o[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-o[aria-pressed="true"] svg{color:#fff}
-@media (max-width:600px){.locrow{grid-template-columns:minmax(0,1fr)}}
-.msg{font-size:14px;border-left:2px solid var(--low);padding:2px 0 2px 12px;color:var(--ink)}
-.msg:empty{display:none}
-.small{font-size:13px;color:var(--ink-2)}
+.obs{border:1px solid var(--rule-2);padding:24px 26px;display:flex;flex-direction:column;gap:6px}
+.obs .label{font-size:13.5px}
+.obs-v{font-size:44px;font-weight:700;letter-spacing:-0.05em;line-height:1.1}
+.obs-v small{font-size:20px;font-weight:500;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.obs p:not(.label):not(.obs-v){font-size:14px;color:var(--ink-2)}
 
 /* 지도 */
+.live-map{display:flex;flex-direction:column;min-width:0}
 .mapbox{position:relative;border:1px solid var(--ink);background:var(--map-bg);aspect-ratio:4/5;min-height:340px;touch-action:none;overflow:hidden}
-@media (max-width:900px){.mapbox{aspect-ratio:1/1.05}}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
 .mapbox canvas:active{cursor:grabbing}
-.mapctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--bg)}
+.mapctl{position:absolute;right:10px;top:10px;z-index:2;display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--bg)}
 .mapctl button{width:36px;height:36px;border:0;border-bottom:1px solid var(--rule-2);background:var(--bg);font-family:var(--f-mono);font-size:15px;display:grid;place-items:center}
 .mapctl button:last-child{border-bottom:0}
 .mapctl button:hover{background:var(--accent-soft)}
-.maphint{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(20,20,19,.55);color:#fff;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.map-over{position:absolute;left:10px;top:10px;z-index:2}
+.map-over .seg{background:var(--bg)}
+.maphint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(20,20,19,.55);color:#fff;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .maphint.on{opacity:1}
-.mapnote{position:absolute;left:0;bottom:0;background:var(--bg);border-top:1px solid var(--ink);border-right:1px solid var(--ink);padding:4px 8px;font-family:var(--f-mono);font-size:10.5px;color:var(--ink-2);pointer-events:none;max-width:calc(100% - 60px)}
-.map-foot{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2);align-items:center}
-.legend .label{width:100%}
+.mapnote{position:absolute;left:0;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--ink);border-right:1px solid var(--ink);padding:4px 8px;font-family:var(--f-mono);font-size:10.5px;color:var(--ink-2);pointer-events:none;max-width:calc(100% - 60px)}
+.map-foot{border:1px solid var(--ink);border-top:0;padding:10px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);align-items:center}
+.legend .label{margin-right:4px}
 .sw{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle}
 .seg{display:inline-flex;border:1px solid var(--ink)}
 fieldset>.seg{align-self:flex-start;max-width:100%}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg span{display:block;padding:6px 12px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}
+.seg span{display:block;padding:7px 13px;font-size:13.5px;white-space:nowrap;transition:background .2s,color .2s}
 .seg label:hover input:not(:checked)+span{background:var(--accent-soft)}
 .seg label+label span{border-left:1px solid var(--ink)}
 .seg input:checked+span{background:var(--ink);color:var(--bg)}
 .seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-4px}
-.caveat{font-size:13px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:10px}
+
+@media (max-width:900px){
+  .live{padding-top:24px}
+  .live-head{flex-direction:column;align-items:stretch}
+  .actions{align-items:stretch}
+  .locrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+  .live-grid{grid-template-columns:minmax(0,1fr)}
+  .live-main{display:contents}
+  .now{order:1} .live-map{order:2} .live-sub{order:3}
+  .live-sub{grid-template-columns:minmax(0,1fr)}
+  .mapbox{aspect-ratio:1/1.05}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .locrow{grid-template-columns:minmax(0,1fr)}
+  .btn,.btn-o{justify-content:flex-start}
+  .now{grid-template-columns:minmax(0,1fr);padding:26px 20px 22px 28px}
+  .now-ladder{justify-self:start}
+}
 
 /* 공통 구획 */
 section.block{padding:64px 0;border-bottom:1px solid var(--rule-2)}
+.tabpanel>section.block:first-child{padding-top:48px}
 .sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 40px;margin-bottom:32px}
 .sec-head .label{grid-column:1 / span 12}
 .sec-head h2{grid-column:1 / span 7;font-size:clamp(26px,3vw,38px);line-height:1.28}
@@ -252,37 +291,25 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</a>
-    <nav aria-label="바로가기">
-      <a href="#gauge">증산교 수위</a>
-      <a href="#sim">홍수 크기별 계산</a>
-      <a href="#method">계산 방법</a>
+  <div class="wrap top-in">
+    <a class="brand" href="#/live"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</a>
+    <nav class="tabs" aria-label="주 메뉴">
+      <a href="#/live" data-tab="live" aria-current="page">실시간</a>
+      <a href="#/sim" data-tab="sim">시뮬레이션</a>
+      <a href="#/info" data-tab="info">정보</a>
     </nav>
     <p class="feed label" id="feed" data-live="0" data-state="demo" role="status"><span class="dot" aria-hidden="true"></span><span id="feedText">시연 모드 · 실시간 수위 미연결</span></p>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap">
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-text">
+<div class="tabpanel" id="tab-live" data-tab="live">
+  <div class="wrap live">
+    <div class="live-head">
+      <div class="lh-title">
         <p class="label" id="heroLabel">가장 먼저 넘치는 곳 · 증산교~신사교 2.8km</p>
         <h1 id="heroTitle">와산교 아래 왼쪽 둑</h1>
-        <section class="now" id="now" aria-labelledby="nowLabel" aria-live="polite">
-          <p class="label" id="nowLabel">지금 · 시연 값</p>
-          <div class="now-top"><span class="now-state" id="nowState">안전</span><span class="now-gap" id="nowGap"></span></div>
-          <div class="meter" id="nowMeter" role="img"></div>
-          <p class="now-say" id="nowSay"></p>
-        </section>
-        <div class="verdict" id="verdict">
-          <p class="label" id="vCap">홍수 때 이 둑의 위험도</p>
-          <div class="verdict-line"><span class="big" id="vNum">매우 위험</span><span class="v-key" id="vKey"></span></div>
-          <ol class="grades" id="grades" aria-hidden="true"></ol>
-          <p class="big-tail" id="vTail"></p>
-          <p class="label" id="vCond">지금 하천 상태 · 한강도 함께 불어날 때</p>
-        </div>
-        <ul class="facts" id="facts"></ul>
+      </div>
         <div class="actions">
           <div class="locrow">
             <button class="btn" id="locBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><path d="M8 0.8v2.4M8 12.8v2.4M0.8 8h2.4M12.8 8h2.4" stroke="currentColor" stroke-width="1.5"/></svg>내 위치에서 보기</button>
@@ -294,9 +321,36 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
           </div>
           <p class="msg" id="locMsg" role="status"></p>
         </div>
+    </div>
+    <div class="live-grid">
+      <div class="live-main">
+        <section class="now" id="now" aria-labelledby="nowLabel" aria-live="polite">
+          <div class="now-text">
+            <p class="label" id="nowLabel">시연 값 · 실시간 수위 미연결</p>
+            <div class="now-big"><span class="now-state" id="nowState">안전</span><div class="now-gap" id="nowGap"></div></div>
+            <p class="now-say" id="nowSay"></p>
+            <div class="now-key" aria-hidden="true"><span><i style="background:var(--ink-3)"></i>통제 기준 아래</span><span><i style="background:var(--low)"></i>하부도로 통제</span><span><i style="background:var(--flood)"></i>큰 홍수</span><span><i style="background:var(--over)"></i>둑 넘침</span></div>
+          </div>
+          <div class="now-ladder" id="nowMeter" role="img"></div>
+        </section>
+        <div class="live-sub">
+          <div class="verdict" id="verdict">
+          <p class="label" id="vCap">홍수 때 이 둑의 위험도</p>
+          <div class="verdict-line"><span class="big" id="vNum">매우 위험</span><span class="v-key" id="vKey"></span></div>
+          <ol class="grades" id="grades" aria-hidden="true"></ol>
+          <p class="big-tail" id="vTail"></p>
+          <p class="label" id="vCond">지금 하천 상태 · 한강도 함께 불어날 때</p>
+          <ul class="facts" id="facts"></ul>
+          </div>
+          <section class="obs" aria-label="증산교 수위">
+            <p class="label">증산교 수위</p>
+            <p class="obs-v num"><span id="obsLv">6.90</span><small>m</small></p>
+            <p id="obsWhen">시연 값</p>
+            <p>통제수위 <span class="num" id="obsCtrl">9.20</span>m · 해발 기준</p>
+          </section>
+        </div>
       </div>
-
-      <div class="hero-map">
+      <section class="live-map" aria-label="지도">
         <div class="mapbox" id="mapbox">
           <canvas id="map" role="img" aria-label="불광천 주변 지도. 둑을 홍수 위험도(관심, 주의, 위험, 매우 위험)에 따라 색칠했고, 와산교 아래 왼쪽 둑이 매우 위험입니다."></canvas>
           <div class="mapctl">
@@ -306,27 +360,29 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
           </div>
           <p class="maphint" id="maphint" aria-hidden="true"></p>
           <p class="mapnote" id="mapnote">수치지도 2025 · 국토지리정보원</p>
-        </div>
-        <div class="map-foot">
-          <div class="legend" id="legend"></div>
-          <fieldset>
-            <legend class="label">하류 조건</legend>
+          <div class="map-over">
+            <fieldset>
+            <legend class="label vh">하류 조건</legend>
             <div class="seg">
               <label><input type="radio" name="mcond" value="han" checked><span>한강도 함께 불어남</span></label>
               <label><input type="radio" name="mcond" value="own"><span>불광천만 불어남</span></label>
             </div>
           </fieldset>
+          </div>
         </div>
-      </div>
-    </section>
+        <div class="map-foot"><div class="legend" id="legend"></div></div>
+      </section>
+    </div>
   </div>
+</div>
 
+<div class="tabpanel" id="tab-sim" data-tab="sim" hidden>
   <section class="block" id="gauge">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="no">02</span>증산교 수위</p>
-        <h2>증산교 수위로 보는 지금 단계</h2>
-        <p>계산 구간 맨 아래 끝 · 서울시 10분 간격 공개</p>
+        <p class="label"><span class="no">01</span>수위 가정해 보기</p>
+        <h2>증산교 수위를 바꿔 보기</h2>
+        <p>슬라이더로 수위 가정 · 단계와 둑 상태 확인</p>
       </div>
       <div class="gauge" id="status" data-stage="base">
         <div class="gauge-fig"><div class="fig" id="ladder" role="img" aria-label="증산교 수위 눈금자"></div></div>
@@ -359,7 +415,7 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
   <section class="block" id="sim">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="no">03</span>홍수 크기별 계산</p>
+        <p class="label"><span class="no">02</span>홍수 크기별 계산</p>
         <h2>큰비가 오면 어디가 먼저 넘치나</h2>
         <p>HEC-RAS · 단면 40개 계산 · 둑 높이 자료 있는 32곳 표시</p>
       </div>
@@ -391,11 +447,13 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
       </div>
     </div>
   </section>
+</div>
 
+<div class="tabpanel" id="tab-info" data-tab="info" hidden>
   <section class="block">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="no">04</span>알게 된 것</p>
+        <p class="label"><span class="no">01</span>알게 된 것</p>
         <h2>위험은 한 곳에 몰려 있고, 원인은 하천 안에 있습니다</h2>
       </div>
       <div class="findings">
@@ -420,7 +478,7 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
   <section class="block">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="no">05</span>읽을 때</p>
+        <p class="label"><span class="no">02</span>읽을 때</p>
         <h2>이 화면이 말해 주지 않는 것</h2>
       </div>
       <div class="cols">
@@ -438,7 +496,7 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
   <section class="block" id="method">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="no">06</span>계산 방법</p>
+        <p class="label"><span class="no">03</span>계산 방법</p>
         <h2>무엇으로, 어떻게 계산했나</h2>
       </div>
       <dl>
@@ -454,6 +512,7 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
       </dl>
     </div>
   </section>
+</div>
 </main>
 
 <footer>
@@ -582,38 +641,27 @@ function renderSpot(){
 
 /* 지금 상태: 고른 둑이 넘치는 증산교 수위와 지금 수위의 차이
    안전(통제 수위 아래) · 하부도로 통제 · 큰 홍수(20년 홍수 수위 이상) · 넘침 예상(이 둑 넘침 수위 이상) */
+const HL=()=>live?live.level:6.9;   // 실시간 탭은 늘 실시간 값(없으면 시연 값 6.90). 슬라이더 값 H와 따로.
 function renderNow(sides,k,sideName){
   // 양쪽 둑이면 더 낮은 수위에서 넘치는 쪽
   const os=sides.map(b=>({b,o:overStage(b,k)})).map(x=>({...x,v:x.o.h??(x.o.below!=null?x.o.below-1e-6:99)}));
   os.sort((a,b)=>a.v-b.v); const {o}=os[0];
-  $('nowLabel').textContent=live&&!ovr?`지금 · 증산교 ${live.hm} 관측`:live?'가정 · 직접 넣은 수위':'시연 값 · 실시간 수위 미연결';
-  const TOP=OWN[OWN.length-1], Hs=o.h??o.below??null;
+  const h=HL(), TOP=OWN[OWN.length-1], Hs=o.h??o.below??null;
+  $('nowLabel').textContent=live?`지금 이 둑 · 증산교 ${live.hm} 관측`:'지금 이 둑 · 시연 값 (실시간 수위 미연결)';
   let state,tone,gap,say;
-  if(Hs!=null&&H>=Hs){state='넘침 예상';tone='over';gap=`증산교 ${f2(H)}m · 넘침 기준 ${f2(Hs)}m`;say='둑 주변 낮은 곳·지하 공간 피하기 · 재난문자 확인';}
-  else if(Hs==null&&H>TOP){state='계산 범위 밖';tone='over';gap=`증산교 ${f2(H)}m · 200년 홍수 ${f2(TOP)}m 초과`;say='이 둑도 넘칠 수 있음 · 둑 주변 피하기 · 재난문자 확인';}
+  if(Hs!=null&&h>=Hs){state='넘침 예상';tone='over';gap=`<span>증산교 ${f2(h)}m · 넘침 기준 ${f2(Hs)}m</span>`;say='둑 주변 낮은 곳·지하 공간 피하기 · 재난문자 확인';}
+  else if(Hs==null&&h>TOP){state='계산 범위 밖';tone='over';gap=`<span>증산교 ${f2(h)}m · 200년 홍수 ${f2(TOP)}m 초과</span>`;say='이 둑도 넘칠 수 있음 · 둑 주변 피하기 · 재난문자 확인';}
   else{
-    gap=Hs!=null?`넘칠 때까지<b>${f2(Hs-H)}m</b>`:`200년 홍수에도 안 넘침 · 여유<b>${f2(o.min)}m</b>`;
-    if(H>=T_SIM){state='큰 홍수';tone='flood';say='하천에서 떨어지기 · 재난문자·구청 안내 확인';}
-    else if(H>=T_CTRL){state='하부도로 통제';tone='ctrl';say='산책로·하부도로 출입 금지';}
+    gap=Hs!=null?`<span>넘칠 때까지</span><b>${f2(Hs-h)}<small>m</small></b>`:`<span>200년 홍수에도 안 넘침 · 그때 여유</span><b>${f2(o.min)}<small>m</small></b>`;
+    if(h>=T_SIM){state='큰 홍수';tone='flood';say='하천에서 떨어지기 · 재난문자·구청 안내 확인';}
+    else if(h>=T_CTRL){state='하부도로 통제';tone='ctrl';say='산책로·하부도로 출입 금지';}
     else{state='안전';tone='safe';say='';}
   }
   $('now').dataset.tone=tone; $('nowState').textContent=state; $('nowGap').innerHTML=gap; $('nowSay').textContent=say;
-  drawMeter(Hs,o);
-}
-function drawMeter(Hs,o){
-  const box=$('nowMeter'), W=Math.max(240,box.clientWidth||320), Ht=58, V0=6, V1=14.5, x=v=>8+(Math.min(Math.max(v,V0),V1)-V0)/(V1-V0)*(W-16), y0=24;
-  const top=Hs??o.none, warn=Hs!=null;
-  let s=`<svg viewBox="0 0 ${W} ${Ht}" width="${W}" height="${Ht}" xmlns="http://www.w3.org/2000/svg">`;
-  s+=`<rect x="8" y="${y0}" width="${W-16}" height="8" fill="var(--rule)"/>`;
-  s+=`<rect x="8" y="${y0}" width="${Math.max(0,x(H)-8)}" height="8" fill="var(--accent)"/>`;
-  const mark=(v,label,col,anchor,up)=>{const X=x(v);
-    return `<line x1="${X}" x2="${X}" y1="${y0-4}" y2="${y0+12}" stroke="${col}" stroke-width="1.6"/>`+
-      `<text x="${X}" y="${up?y0-9:y0+27}" text-anchor="${anchor}" font-size="11.5" font-weight="600" style="fill:${col}">${label}</text>`};
-  s+=mark(T_CTRL,`통제 ${f2(T_CTRL)}`,'var(--low)','middle',false);
-  s+=mark(top,`${warn?'넘침':'200년 홍수'} ${f2(top)}`,warn?'var(--over)':'var(--ink-2)',x(top)>W-60?'end':'middle',false);
-  s+=mark(H,`${live&&!ovr?'지금':'넣은 값'} ${f2(H)}`,'var(--accent)',x(H)<50?'start':'middle',true);
-  box.innerHTML=s+'</svg>';
-  box.setAttribute('aria-label',`증산교 수위 막대: 지금 ${f2(H)}m, 하부도로 통제 ${f2(T_CTRL)}m, ${warn?'이 둑 넘침':'200년 홍수'} ${f2(top)}m`);
+  $('obsLv').textContent=f2(h); $('obsCtrl').textContent=f2(T_CTRL);
+  $('obsWhen').textContent=live?`${live.hm} 관측 · 10분 간격 공개`:'시연 값 · 실시간 수위 미연결';
+  const box=$('nowMeter'); box.innerHTML=ladderSVG(280,h,live?'지금':'시연 값',Hs,Hs!=null?`${f2(Hs)} 이 둑 넘침`:'',true);
+  box.setAttribute('aria-label',`증산교 수위 눈금자: ${live?'지금':'시연 값'} ${f2(h)}m, 하부도로 통제 ${f2(T_CTRL)}m`+(Hs!=null?`, 이 둑 넘침 ${f2(Hs)}m`:''));
 }
 
 /* ============ 지도 ============ */
@@ -680,7 +728,7 @@ function fitAll(){
 function focus(x,y,s){cancelAnimationFrame(anim);view.cx=x;view.cy=y;view.s=s||Math.max(view.s,CW/520);Object.assign(view,clampV(view))}
 const sx=x=>(x-view.cx)*view.s+CW/2, sy=y=>CH/2-(y-view.cy)*view.s;
 function resize(){
-  const r=cv.getBoundingClientRect(); DPR=Math.min(window.devicePixelRatio||1,2);
+  const r=cv.getBoundingClientRect(); if(!r.width||!r.height) return; DPR=Math.min(window.devicePixelRatio||1,2);
   const first=!CW; CW=r.width; CH=r.height; cv.width=Math.round(CW*DPR); cv.height=Math.round(CH*DPR);
   if(first) fitAll(); else Object.assign(view,clampV(view)); drawMap();
 }
@@ -847,34 +895,44 @@ function update(){
   document.querySelectorAll('#stages div').forEach(d=>d.classList.toggle('on',d.dataset.s===stage));
   $('stageName').textContent=name; $('stageMsg').textContent=msg; $('simMsg').textContent=sim;
   $('toSim').hidden=(jumpF===null);
-  drawLadder(); renderSpot();
+  drawLadder();
 }
-const MARKS=()=>[
-  [OWN[5],`${f2(OWN[5])} 200년 홍수`,'m'],[13.54,'13.54 계획홍수위','ink'],[OWN[4],`${f2(OWN[4])} 100년 홍수`,'m'],
-  [T_OVER,`${T_OVER.toFixed(1)} 왼쪽 둑 월류 시작`,'over'],[OWN[2],`${f2(OWN[2])} 50년 홍수`,'m'],[OWN[0],`${f2(OWN[0])} 20년 홍수`,'m'],
-  [T_CTRL,`${f2(T_CTRL)} 하부도로 통제`,'ctrl'],[6.9,'6.90 평소','m']];
-function drawLadder(){
-  const box=$('ladder'), W=Math.max(260,box.clientWidth||300), top=30, ph=420, Ht=top+ph+14;
-  const V0=6, V1=15, y=v=>top+(V1-v)/(V1-V0)*ph, gx=40, gw=30, bx=gx+gw+4, lx=bx+20;
+/* 증산교 수위 눈금자. over: 넘침 수위(없으면 null), gap: 지금 수위에서 넘침까지 남은 높이 표시 */
+function ladderSVG(W,h,curLabel,over,overLabel,gap){
+  const top=30, ph=420, Ht=top+ph+14, V0=6, V1=15, cl=v=>Math.min(V1,Math.max(V0,v)), y=v=>top+(V1-cl(v))/(V1-V0)*ph, gx=40, gw=28, bx=gx+gw+4, lx=bx+20;
   let s=`<svg viewBox="0 0 ${W} ${Ht}" width="${W}" height="${Ht}" xmlns="http://www.w3.org/2000/svg">`;
-  s+=`<rect x="${gx}" y="${y(H)}" width="${W-gx}" height="${y(V0)-y(H)}" fill="var(--accent-soft)"/>`;
-  for(const [a,b,c] of [[V0,T_CTRL,'--ink-3'],[T_CTRL,T_SIM,'--low'],[T_SIM,T_OVER,'--flood'],[T_OVER,V1,'--over']]) s+=`<rect x="${bx}" y="${y(b)}" width="5" height="${y(a)-y(b)}" fill="var(${c})"/>`;
-  s+=`<rect x="${gx}" y="${y(V1)}" width="${gw}" height="${ph}" fill="none" stroke="var(--ink)" stroke-width="1"/>`;
-  for(let i=0;i<=(V1-V0)*10;i++){const v=V0+i/10,yy=y(v),m=i%10===0,h=i%5===0;
-    s+=`<line x1="${gx}" x2="${gx+(m?gw:h?gw*.6:gw*.3)}" y1="${yy}" y2="${yy}" stroke="var(--ink)" stroke-width="${m?1:.6}"/>`;
+  s+=`<rect x="${gx}" y="${y(h)}" width="${W-gx}" height="${y(V0)-y(h)}" fill="var(--accent-soft)"/>`;
+  const ov=over==null?V1:over;
+  for(const [a,b,c] of [[V0,T_CTRL,'--ink-3'],[T_CTRL,T_SIM,'--low'],[T_SIM,ov,'--flood'],[ov,V1,'--over']]) if(b>a) s+=`<rect x="${bx}" y="${y(b)}" width="5" height="${y(a)-y(b)}" fill="var(${c})"/>`;
+  s+=`<rect x="${gx}" y="${y(V1)}" width="${gw}" height="${ph}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>`;
+  for(let i=0;i<=(V1-V0)*10;i++){const v=V0+i/10,yy=y(v),m=i%10===0,hh=i%5===0;
+    s+=`<line x1="${gx}" x2="${gx+(m?gw:hh?gw*.6:gw*.3)}" y1="${yy}" y2="${yy}" stroke="var(--ink)" stroke-width="${m?1:.6}"/>`;
     if(m) s+=`<text x="${gx-7}" y="${yy+4}" text-anchor="end" font-size="11.5" class="m">${v}</text>`;}
+  const marks=[[OWN[5],`${f2(OWN[5])} 200년 홍수`,'m'],[13.54,'13.54 계획홍수위','ink'],[OWN[4],`${f2(OWN[4])} 100년 홍수`,'m'],
+    [OWN[2],`${f2(OWN[2])} 50년 홍수`,'m'],[OWN[0],`${f2(OWN[0])} 20년 홍수`,'m'],[T_CTRL,`${f2(T_CTRL)} 하부도로 통제`,'ctrl'],[6.9,'6.90 평소','m']];
+  if(over!=null) marks.push([over,overLabel,'over']);
+  marks.sort((a,b)=>b[0]-a[0]);
   let prev=-99;
-  for(const [v,label,kind] of MARKS()){
-    if(v===6.9&&Math.abs(H-v)<0.25) continue;
+  for(const [v,label,kind] of marks){
+    if(v===6.9&&Math.abs(h-v)<0.25) continue;
     const yy=y(v), ly=Math.max(yy,prev+16); prev=ly;
     const col=kind==='over'?'var(--over)':kind==='ctrl'?'var(--low)':kind==='ink'?'var(--ink)':'var(--ink-2)';
     s+=`<polyline points="${bx+5},${yy} ${bx+10},${yy} ${lx-4},${ly}" fill="none" stroke="${col}" stroke-width=".8"/>`;
-    s+=`<text x="${lx}" y="${ly+4}" font-size="12" style="fill:${col}" font-weight="${kind==='m'?400:600}">${label}</text>`;
+    s+=`<text x="${lx}" y="${ly+4}" font-size="12" style="fill:${col}" font-weight="${kind==='m'?400:700}">${label}</text>`;
   }
-  const cy=y(H); s+=`<line x1="${gx}" x2="${W}" y1="${cy}" y2="${cy}" stroke="var(--accent)" stroke-width="2"/>`;
-  s+=`<text x="${W-2}" y="${cy<top+22?cy+16:cy-7}" text-anchor="end" font-size="12.5" font-weight="600" style="fill:var(--accent)">${live&&!ovr?'지금':'넣은 값'} ${f2(H)}</text>`;
+  const cy=y(h); s+=`<line x1="${gx}" x2="${W}" y1="${cy}" y2="${cy}" stroke="var(--accent)" stroke-width="2"/>`;
+  s+=`<text x="${W-2}" y="${cy<top+22?cy+16:cy-7}" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--accent)">${curLabel} ${f2(h)}</text>`;
+  if(gap&&over!=null&&h<over){
+    const x=W-6, y1=cy-24, y2=y(over)+4, ty=h<T_CTRL?(cy+y(T_CTRL))/2:(cy+y(over))/2;
+    if(y1>y2) s+=`<line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    s+=`<text x="${x-6}" y="${ty+4}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--accent)">${f2(over-h)}m 남음</text>`;
+  }
   s+=`<text x="${gx+gw}" y="${top-14}" text-anchor="end" font-size="10.5" class="m">해발 m</text>`;
-  box.innerHTML=s+'</svg>';
+  return s+'</svg>';
+}
+function drawLadder(){
+  const box=$('ladder');
+  box.innerHTML=ladderSVG(Math.max(260,box.clientWidth||300),H,live&&!ovr?'지금':'넣은 값',T_OVER,`${T_OVER.toFixed(1)} 왼쪽 둑 월류 시작`,false);
 }
 let ovr=false;
 function setH(v,fromUser){H=v;$('lv').value=v;if(fromUser&&live){ovr=true;$('backLive').hidden=false;$('lvWhen').textContent='해발 · 직접 넣은 값'}update()}
@@ -891,7 +949,7 @@ function applyLive(){
   const t=new Date(live.time), age=(Date.now()-t)/60000, hm=isNaN(t)?live.time:kstLabel(t), fresh=age<CONFIG.staleMin; live.hm=hm;
   setFeed(fresh?'live':'stale', fresh?`실시간 · ${hm} 관측`:`관측이 ${Math.round(age)}분 늦음 · ${hm}`);
   $('lvWhen').textContent=`해발 · ${hm} 관측`; $('lvLabel').textContent='다른 수위로 가정해 보기 (해발 m)';
-  if(!ovr){H=live.level;$('lv').value=H} update();
+  if(!ovr){H=live.level;$('lv').value=H} update(); renderSpot();
 }
 /* 관측 시각은 보는 사람의 시간대와 상관없이 한국 시간으로. 오늘이면 시:분만, 아니면 날짜도. */
 function kstParts(d){return Object.fromEntries(new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]))}
@@ -964,10 +1022,19 @@ $('nextSt').onclick=()=>{st.sel=Math.min(N-1,st.sel+1);drawProfile()};
 /* 시작 */
 let w0=0;
 new ResizeObserver(()=>{const w=$('profile').clientWidth;if(w!==w0){w0=w;drawProfile();drawLadder()}}).observe($('profile'));
-legend(); update(); drawProfile();
+/* 탭: 주소 끝 #/live · #/sim · #/info. 기존 구획 id와 겹치지 않게 '#/'를 붙임(겹치면 브라우저가 그 구획으로 튐) */
+function showTab(){
+  const t=(location.hash.match(/^#\/(live|sim|info)$/)||[])[1]||'live';
+  document.querySelectorAll('.tabpanel').forEach(p=>{p.hidden=p.dataset.tab!==t});
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=t==='live'?'불광천 지금':`${t==='sim'?'시뮬레이션':'정보'} · 불광천 지금`;
+  if(t==='live') resize(); else if(t==='sim'){drawProfile();drawLadder()}
+}
+addEventListener('hashchange',()=>{showTab();window.scrollTo({top:0,behavior:'instant'})});
+legend(); showTab(); renderSpot(); update(); drawProfile();
 if(document.fonts){document.fonts.ready.then(drawMap);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>drawMap())}
 (function rise(){
-  const groups=[[...document.querySelectorAll('#heroLabel,.hero h1,#verdict,#now,#facts,.actions')]];
+  const groups=[[...document.querySelectorAll('.live-head,.now,.live-sub,.live-map')]];
   document.querySelectorAll('section.block .sec-head').forEach(h=>groups.push([...h.children,h.nextElementSibling].filter(Boolean)));
   const all=[];
   groups.forEach(g=>g.forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--i',i);all.push(el)}));
