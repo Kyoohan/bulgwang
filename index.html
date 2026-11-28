@@ -107,6 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .now-gap{font-size:16px;font-weight:500;color:var(--ink-2)}
 .now-gap b{font-size:24px;color:var(--ink);font-weight:700;letter-spacing:-0.035em;margin-left:4px}
 .now-say{font-size:13.5px;color:var(--ink-2)}
+.now-say:empty{display:none}
 .meter svg{display:block;width:100%;height:auto;overflow:visible}
 .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-2)}
 .facts li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:7.5em 1fr;gap:12px}
@@ -119,9 +120,17 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .btn:hover{background:var(--accent);border-color:var(--accent)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.6;cursor:wait}
-.demo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-.demo button{background:none;border:0;border-bottom:1px solid var(--rule-2);padding:2px 0;font-size:14px;color:var(--ink-2)}
-.demo button:hover{color:var(--ink);border-color:var(--ink)}
+/* 위치 고르기: 내 위치(검정)와 둘러보기 세 곳(테두리)을 한 줄에. 같은 높이, 같은 모서리. */
+.locrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.locrow .btn,.locrow .btn-o{align-self:stretch;justify-content:flex-start;text-align:left}
+.demo{display:contents}
+.btn-o{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:12px 16px 12px 13px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+.btn-o svg{width:15px;height:15px;flex:none;color:var(--accent)}
+.btn-o:hover{background:var(--accent-soft)}
+.btn-o:active{transform:translateY(1px)}
+.btn-o[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-o[aria-pressed="true"] svg{color:#fff}
+@media (max-width:600px){.locrow{grid-template-columns:minmax(0,1fr)}}
 .msg{font-size:14px;border-left:2px solid var(--low);padding:2px 0 2px 12px;color:var(--ink)}
 .msg:empty{display:none}
 .small{font-size:13px;color:var(--ink-2)}
@@ -143,6 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .legend .label{width:100%}
 .sw{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle}
 .seg{display:inline-flex;border:1px solid var(--ink)}
+fieldset>.seg{align-self:flex-start;max-width:100%}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .seg span{display:block;padding:6px 12px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}
@@ -274,15 +284,15 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
         </div>
         <ul class="facts" id="facts"></ul>
         <div class="actions">
-          <button class="btn" id="locBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><path d="M8 0.8v2.4M8 12.8v2.4M0.8 8h2.4M12.8 8h2.4" stroke="currentColor" stroke-width="1.5"/></svg>내 위치에서 보기</button>
-          <p class="msg" id="locMsg" role="status"></p>
-          <div class="demo" id="demoLoc">
-            <span class="label">위치 없이 둘러보기</span>
-            <button type="button" data-c="3200" data-o="28">와산교 아래 동쪽 산책로</button>
-            <button type="button" data-c="2468" data-o="-28">해담는다리 서쪽</button>
-            <button type="button" data-c="3200" data-o="650">와산교에서 650m 떨어진 동네</button>
+          <div class="locrow">
+            <button class="btn" id="locBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><path d="M8 0.8v2.4M8 12.8v2.4M0.8 8h2.4M12.8 8h2.4" stroke="currentColor" stroke-width="1.5"/></svg>내 위치에서 보기</button>
+            <div class="demo" id="demoLoc" role="group" aria-label="위치 없이 둘러보기">
+              <button class="btn-o" type="button" data-c="3200" data-o="28" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg>와산교 아래 동쪽 산책로</button>
+              <button class="btn-o" type="button" data-c="2468" data-o="-28" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg>해담는다리 서쪽</button>
+              <button class="btn-o" type="button" data-c="3200" data-o="650" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg>와산교에서 650m 떨어진 동네</button>
+            </div>
           </div>
-          <p class="small">위치는 휴대폰 안에서만 계산 · 서버 전송 없음 · 지도의 둑을 눌러도 확인 가능</p>
+          <p class="msg" id="locMsg" role="status"></p>
         </div>
       </div>
 
@@ -307,7 +317,6 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
             </div>
           </fieldset>
         </div>
-        <p class="caveat">둑 위로 넘는 곳만 표시 · 동네 침수 범위 미계산 · 둑 높이 2000년 도면 · 하천 거칠기 2026년 답사 추정</p>
       </div>
     </section>
   </div>
@@ -536,6 +545,7 @@ function renderSpot(){
   let title;
   title=spot.kind==='default'?'와산교 아래 왼쪽 둑':`${place(S[k])} ${spot.side?sideName(spot.side)+' 둑':'양쪽 둑'}`;
   $('heroTitle').textContent=title;
+  if(spot.kind!=='demo') document.querySelectorAll('#demoLoc [data-c]').forEach(x=>x.setAttribute('aria-pressed','false'));
   $('heroLabel').textContent=spot.kind==='default'?'가장 먼저 넘치는 곳 · 증산교~신사교 2.8km'
     :spot.kind==='tap'?`지도에서 고른 둑 · 측점 ${S[k]}m`
     :`가장 가까운 둑 · ${spot.kind==='demo'?'둘러보기 위치':'내 위치'} · 측점 ${S[k]}m`+(spot.d!=null?` · 하천에서 ${Math.round(spot.d)}m`:'');
@@ -585,7 +595,7 @@ function renderNow(sides,k,sideName){
     gap=Hs!=null?`넘칠 때까지<b>${f2(Hs-H)}m</b>`:`200년 홍수에도 안 넘침 · 여유<b>${f2(o.min)}m</b>`;
     if(H>=T_SIM){state='큰 홍수';tone='flood';say='하천에서 떨어지기 · 재난문자·구청 안내 확인';}
     else if(H>=T_CTRL){state='하부도로 통제';tone='ctrl';say='산책로·하부도로 출입 금지';}
-    else{state='안전';tone='safe';say='둑 넘침 기준 · 산책로는 더 낮은 수위에서도 잠길 수 있음';}
+    else{state='안전';tone='safe';say='';}
   }
   $('now').dataset.tone=tone; $('nowState').textContent=state; $('nowGap').innerHTML=gap; $('nowSay').textContent=say;
   drawMeter(Hs,o);
@@ -619,17 +629,60 @@ const P_BLD=mkPath(M.bld), P_ROAD=mkPath(M.road), P_WET=mkPath(M.wet), P_BRG=mkP
 const P_WATER=(()=>{const p=new Path2D();p.moveTo(...BK[0].L);for(const b of BK)p.lineTo(...b.L);for(let i=BK.length-1;i>=0;i--)p.lineTo(...BK[i].R);p.closePath();return p})();
 const cv=$('map'), ctx=cv.getContext('2d');
 const view={cx:0,cy:0,s:1}; let CW=0,CH=0,DPR=1, me=null;
+/* 지도 범위: 수치지도를 받은 구역(M.bbox) 밖은 보이지 않게.
+   축소는 구역 전체가 들어오는 데까지, 이동은 화면 가장자리가 구역 밖으로 나가지 않게.
+   끌어서 밖으로 나가면 고무줄처럼 버티다가(iOS 스크롤과 같은 식), 손을 떼면 스프링으로 돌아온다. */
+const BB=(()=>{const b=M.bbox, xs=[b[0]*Q,b[2]*Q], ys=[b[1]*Q,b[3]*Q];return {x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}})();
+const S_MAX=8, sMin=()=>Math.min(CW/(BB.x1-BB.x0),CH/(BB.y1-BB.y0));
+function lim(s){
+  const hw=CW/2/s, hh=CH/2/s, mx=(BB.x0+BB.x1)/2, my=(BB.y0+BB.y1)/2;
+  return {ax:BB.x1-BB.x0<=2*hw?[mx,mx]:[BB.x0+hw,BB.x1-hw], ay:BB.y1-BB.y0<=2*hh?[my,my]:[BB.y0+hh,BB.y1-hh]};
+}
+const band=(o,D)=>(1-1/(o*0.55/D+1))*D;   // 넘친 만큼 점점 덜 움직임
+/* 하천이 대각선이라 사각형 범위만으로는 모서리의 빈 땅이 보인다. 건물 자료는 중심선에서 99%가 472m 안.
+   그래서 화면 중심이 중심선에서 (480m − 화면 반폭)보다 멀어지지 않게 한다. */
+const CL=M.cl.map(p=>[p[0]*Q,p[1]*Q]), CORR=480;
+function nearCL(x,y){let b={d:1e9,px:0,py:0};
+  for(let i=0;i<CL.length-1;i++){const [ax,ay]=CL[i],[bx,by]=CL[i+1],vx=bx-ax,vy=by-ay,L2=vx*vx+vy*vy;
+    const u=L2?Math.max(0,Math.min(1,((x-ax)*vx+(y-ay)*vy)/L2)):0, px=ax+u*vx, py=ay+u*vy, d=Math.hypot(x-px,y-py);
+    if(d<b.d) b={d,px,py}}
+  return b}
+function corr(x,y,s,soft){const n=nearCL(x,y), Dm=Math.max(0,CORR-Math.min(CW,CH)/2/s);
+  if(n.d<=Dm) return [x,y];
+  const D=soft?Dm+band((n.d-Dm)*s,Math.min(CW,CH))/s:Dm;
+  return [n.px+(x-n.px)/n.d*D, n.py+(y-n.py)/n.d*D]}
+function clampV(v){const s=Math.min(S_MAX,Math.max(sMin(),v.s)), L=lim(s), [x,y]=corr(v.cx,v.cy,s,false);
+  return {s, cx:Math.min(L.ax[1],Math.max(L.ax[0],x)), cy:Math.min(L.ay[1],Math.max(L.ay[0],y))}}
+function rubber(v,[lo,hi],s,D){return v<lo?lo-band((lo-v)*s,D)/s:v>hi?hi+band((v-hi)*s,D)/s:v}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let anim=0;
+function settle(){
+  cancelAnimationFrame(anim);
+  const T=clampV(view);
+  if(RM.matches){Object.assign(view,T);drawMap();return}
+  const vel={cx:0,cy:0,s:0}; let last=performance.now();
+  const step=now=>{
+    const dt=Math.min(0.032,(now-last)/1000); last=now;
+    for(const k of ['cx','cy','s']){const a=170*(T[k]-view[k])-26*vel[k]; vel[k]+=a*dt; view[k]+=vel[k]*dt}
+    const err=(Math.abs(T.cx-view.cx)+Math.abs(T.cy-view.cy))*view.s+Math.abs(T.s-view.s)/T.s*CW;
+    const spd=(Math.abs(vel.cx)+Math.abs(vel.cy))*view.s+Math.abs(vel.s)/T.s*CW;
+    if(err<0.3&&spd<4){Object.assign(view,T);drawMap();return}
+    drawMap(); anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
 function fitAll(){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const b of BK) for(const p of [b.L,b.R]){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
   const m=80; view.cx=(x0+x1)/2; view.cy=(y0+y1)/2; view.s=Math.min(CW/(x1-x0+2*m),CH/(y1-y0+2*m));
+  Object.assign(view,clampV(view));
 }
-function focus(x,y,s){view.cx=x;view.cy=y;view.s=s||Math.max(view.s,CW/520)}
+function focus(x,y,s){cancelAnimationFrame(anim);view.cx=x;view.cy=y;view.s=s||Math.max(view.s,CW/520);Object.assign(view,clampV(view))}
 const sx=x=>(x-view.cx)*view.s+CW/2, sy=y=>CH/2-(y-view.cy)*view.s;
 function resize(){
   const r=cv.getBoundingClientRect(); DPR=Math.min(window.devicePixelRatio||1,2);
   const first=!CW; CW=r.width; CH=r.height; cv.width=Math.round(CW*DPR); cv.height=Math.round(CH*DPR);
-  if(first) fitAll(); drawMap();
+  if(first) fitAll(); else Object.assign(view,clampV(view)); drawMap();
 }
 function drawMap(){
   if(!CW) return;
@@ -684,21 +737,22 @@ function drawMap(){
   }
 }
 // 끌기, 확대
-const ptrs=new Map(); let moved=false, pinch0=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=false;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:view.s}}});
+const ptrs=new Map(); let moved=false, pinch0=null, drag=null;
+cv.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=false;drag={rx:view.cx,ry:view.cy};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:view.s}}});
 cv.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return; const p=ptrs.get(e.pointerId), dx=e.offsetX-p[0], dy=e.offsetY-p[1];
   if(Math.abs(dx)+Math.abs(dy)>2) moved=true;
   ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);
-  if(ptrs.size===2&&pinch0){const [a,b]=[...ptrs.values()];view.s=Math.max(0.05,Math.min(8,pinch0.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0.d));}
-  else{view.cx-=dx/view.s; view.cy+=dy/view.s;}
+  if(ptrs.size===2&&pinch0){const [a,b]=[...ptrs.values()];view.s=Math.max(sMin()*0.75,Math.min(S_MAX*1.25,pinch0.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0.d));drag={rx:view.cx,ry:view.cy}}
+  else{drag.rx-=dx/view.s; drag.ry+=dy/view.s; const L=lim(view.s), [x,y]=corr(drag.rx,drag.ry,view.s,true); view.cx=rubber(x,L.ax,view.s,CW); view.cy=rubber(y,L.ay,view.s,CH);}
   drawMap();
 });
 const up=e=>{
   if(ptrs.size===1&&!moved) pick(e.offsetX,e.offsetY);
   ptrs.delete(e.pointerId); if(ptrs.size<2) pinch0=null;
+  if(ptrs.size===0) settle(); else drag={rx:view.cx,ry:view.cy};
 };
-cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch0=null});
+cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch0=null;if(ptrs.size===0)settle();else drag={rx:view.cx,ry:view.cy}});
 const MODKEY=/Mac|iPhone|iPad/.test(navigator.userAgent)?'⌘':'Ctrl'; let hintT=0;
 function mapHint(){const h=$('maphint');h.textContent=`지도를 확대·축소하려면 ${MODKEY} 키를 누른 채 스크롤하세요`;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),1200)}
 cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)){mapHint();return}e.preventDefault();$('maphint').classList.remove('on');const k=Math.exp(-e.deltaY*0.0015);zoomAt(e.offsetX,e.offsetY,k)},{passive:false});
@@ -706,8 +760,8 @@ cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)){mapHint();return}e.p
 let g0=1;
 cv.addEventListener('gesturestart',e=>{if(ptrs.size)return;e.preventDefault();g0=1});
 cv.addEventListener('gesturechange',e=>{if(ptrs.size)return;e.preventDefault();zoomAt(CW/2,CH/2,e.scale/g0);g0=e.scale});
-function zoomAt(X,Y,k){const wx=view.cx+(X-CW/2)/view.s, wy=view.cy-(Y-CH/2)/view.s; view.s=Math.max(0.05,Math.min(8,view.s*k)); view.cx=wx-(X-CW/2)/view.s; view.cy=wy+(Y-CH/2)/view.s; drawMap()}
-$('zin').onclick=()=>zoomAt(CW/2,CH/2,1.6); $('zout').onclick=()=>zoomAt(CW/2,CH/2,1/1.6); $('zall').onclick=()=>{fitAll();drawMap()};
+function zoomAt(X,Y,k){const wx=view.cx+(X-CW/2)/view.s, wy=view.cy-(Y-CH/2)/view.s; view.s=Math.max(sMin(),Math.min(S_MAX,view.s*k)); view.cx=wx-(X-CW/2)/view.s; view.cy=wy+(Y-CH/2)/view.s; drawMap(); settle()}
+$('zin').onclick=()=>zoomAt(CW/2,CH/2,1.6); $('zout').onclick=()=>zoomAt(CW/2,CH/2,1/1.6); $('zall').onclick=()=>{cancelAnimationFrame(anim);fitAll();drawMap()};
 function pick(X,Y){
   let best=null;
   for(const b of BK) for(const side of ['L','R']){const d=Math.hypot(sx(b[side][0])-X,sy(b[side][1])-Y); if(!best||d<best.d) best={d,b,side}}
@@ -751,7 +805,8 @@ function useLocation(lat,lon,acc,kind){
   focus((x+b[side][0])/2,(y+b[side][1])/2, Math.max(view.s, Math.min(CW,CH)/Math.max(380,r.d*2.6)));
   renderSpot(); syncSim();
 }
-$('demoLoc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const [la,lo]=pointAt(+b.dataset.c,+b.dataset.o);useLocation(la,lo,null,'demo')});
+$('demoLoc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const [la,lo]=pointAt(+b.dataset.c,+b.dataset.o);useLocation(la,lo,null,'demo');
+  document.querySelectorAll('#demoLoc [data-c]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 $('locBtn').addEventListener('click',()=>{
   const btn=$('locBtn'), msg=$('locMsg');
   if(!navigator.geolocation){msg.textContent='이 브라우저는 위치 사용 불가 · 지도의 둑을 눌러 확인';return}
