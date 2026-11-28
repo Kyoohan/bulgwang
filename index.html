@@ -87,24 +87,22 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 
 /* 실시간 탭: 제목 + 위치 버튼 / 왼쪽(지금 상태 · 위험도 · 증산교 수위) + 오른쪽 지도 */
 .live{padding-top:24px;padding-bottom:72px;display:flex;flex-direction:column;gap:20px}
-.live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.live-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 40px}
 .lh-title{display:flex;flex-direction:column;gap:6px;min-width:0}
 .lh-title .label{font-size:14px;font-weight:500}
 .live-head h1{font-size:clamp(28px,3vw,38px);line-height:1.15;font-weight:800;letter-spacing:-0.045em}
-.actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:0}
-.locrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.demo{display:contents}
-.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:0;height:48px;padding:0 20px 0 16px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:background .2s,border-color .2s,transform .15s var(--ease)}
-.btn svg{width:16px;height:16px;flex:none}
-.btn:hover{background:var(--accent);border-color:var(--accent)}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn-o{display:inline-flex;align-items:center;gap:8px;height:48px;background:var(--bg);color:var(--ink);border:1px solid var(--rule-2);padding:0 16px 0 13px;font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
-.btn-o svg{width:15px;height:15px;flex:none;color:var(--accent)}
-.btn-o:hover{border-color:var(--ink)}
-.btn-o:active{transform:translateY(1px)}
-.btn-o[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.btn-o[aria-pressed="true"] svg{color:#fff}
+.actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end;min-width:0}
+/* 위치 고르는 방법: 현재 위치 / 위치 직접 선택. 고른 쪽이 먹색으로 채워짐. */
+.mode{display:inline-flex;border:1px solid var(--ink)}
+.mode button{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 15px;border:0;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;transition:background .2s,color .2s}
+.mode button+button{border-left:1px solid var(--ink)}
+.mode button svg{width:16px;height:16px;flex:none;color:var(--accent)}
+.mode button:hover{background:var(--accent-soft)}
+.mode button[aria-checked="true"]{background:var(--ink);color:var(--bg)}
+.mode button[aria-checked="true"] svg{color:var(--bg)}
+.mode button:disabled{cursor:wait}
+.mode-hint{font-size:13.5px;color:var(--ink-2)}
+.mode-hint:empty{display:none}
 .msg{font-size:14px;border-left:2px solid var(--low);padding:2px 0 2px 12px;color:var(--ink)}
 .msg:empty{display:none}
 
@@ -184,9 +182,10 @@ fieldset>.seg{align-self:flex-start;max-width:100%}
 
 @media (max-width:900px){
   .live{padding-top:24px}
-  .live-head{flex-direction:column;align-items:stretch}
+  .live-head{grid-template-columns:minmax(0,1fr)}
   .actions{align-items:stretch}
-  .locrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+  .mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode button{justify-content:center}
   .live-grid{grid-template-columns:minmax(0,1fr)}
   .live-main{display:contents}
   .now{order:1} .live-map{order:2} .live-sub{order:3}
@@ -195,8 +194,6 @@ fieldset>.seg{align-self:flex-start;max-width:100%}
 }
 @media (max-width:600px){
   .wrap{padding:0 18px}
-  .locrow{grid-template-columns:minmax(0,1fr)}
-  .btn,.btn-o{justify-content:flex-start}
   .now{grid-template-columns:minmax(0,1fr);padding:26px 20px 22px 28px}
   .now-ladder{justify-self:start}
 }
@@ -312,14 +309,11 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
         <h1 id="heroTitle">와산교 아래 왼쪽 둑</h1>
       </div>
         <div class="actions">
-          <div class="locrow">
-            <button class="btn" id="locBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><path d="M8 0.8v2.4M8 12.8v2.4M0.8 8h2.4M12.8 8h2.4" stroke="currentColor" stroke-width="1.5"/></svg>내 위치에서 보기</button>
-            <div class="demo" id="demoLoc" role="group" aria-label="위치 없이 둘러보기">
-              <button class="btn-o" type="button" data-c="3200" data-o="28" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg>와산교 아래 동쪽 산책로</button>
-              <button class="btn-o" type="button" data-c="2468" data-o="-28" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg>해담는다리 서쪽</button>
-              <button class="btn-o" type="button" data-c="3200" data-o="650" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg>와산교에서 650m 떨어진 동네</button>
-            </div>
+          <div class="mode" role="radiogroup" aria-label="위치 고르는 방법">
+            <button type="button" role="radio" id="locBtn" aria-checked="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><path d="M8 0.8v2.4M8 12.8v2.4M0.8 8h2.4M12.8 8h2.4" stroke="currentColor" stroke-width="1.5"/></svg><span class="mlab">현재 위치</span></button>
+            <button type="button" role="radio" id="modePick" aria-checked="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s-5-4.6-5-8.6A5 5 0 0 1 13 6.4C13 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></svg><span>위치 직접 선택</span></button>
           </div>
+          <p class="mode-hint" id="modeHint">지도에서 둑을 눌러 고르세요</p>
           <p class="msg" id="locMsg" role="status"></p>
         </div>
     </div>
@@ -605,10 +599,9 @@ function renderSpot(){
   let title;
   title=spot.kind==='default'?'와산교 아래 왼쪽 둑':`${place(S[k])} ${spot.side?sideName(spot.side)+' 둑':'양쪽 둑'}`;
   $('heroTitle').textContent=title;
-  if(spot.kind!=='demo') document.querySelectorAll('#demoLoc [data-c]').forEach(x=>x.setAttribute('aria-pressed','false'));
   $('heroLabel').textContent=spot.kind==='default'?'가장 먼저 넘치는 곳 · 증산교~신사교 2.8km'
     :spot.kind==='tap'?`지도에서 고른 둑 · 측점 ${S[k]}m`
-    :`가장 가까운 둑 · ${spot.kind==='demo'?'둘러보기 위치':'내 위치'} · 측점 ${S[k]}m`+(spot.d!=null?` · 하천에서 ${Math.round(spot.d)}m`:'');
+    :`가장 가까운 둑 · 내 위치 · 측점 ${S[k]}m`+(spot.d!=null?` · 하천에서 ${Math.round(spot.d)}m`:'');
   const gi=gradeOf(main.r), G=GRADE[gi];
   $('vCap').textContent=`홍수 때 ${spot.side||sides.length===1?'이 둑':'더 위험한 '+sideName(main.b)+' 둑'}의 위험도`;
   $('vNum').textContent=G.n; $('verdict').style.setProperty('--vc',G.c);
@@ -816,7 +809,7 @@ function pick(X,Y){
   for(const b of BK) for(const side of ['L','R']){const d=Math.hypot(sx(b[side][0])-X,sy(b[side][1])-Y); if(!best||d<best.d) best={d,b,side}}
   if(!best||best.d>22) return;
   Object.assign(spot,{k:best.b.k,side:best.side,chain:best.b.c,d:null,acc:null,kind:'tap'}); me=null;
-  $('locMsg').textContent=''; renderSpot(); syncSim();
+  $('locMsg').textContent=''; setMode('pick'); renderSpot(); syncSim();
 }
 new ResizeObserver(resize).observe($('mapbox'));
 document.querySelectorAll('input[name=mcond]').forEach(i=>i.addEventListener('change',e=>{mcond=e.target.value;legend();renderSpot()}));
@@ -854,18 +847,27 @@ function useLocation(lat,lon,acc,kind){
   focus((x+b[side][0])/2,(y+b[side][1])/2, Math.max(view.s, Math.min(CW,CH)/Math.max(380,r.d*2.6)));
   renderSpot(); syncSim();
 }
-$('demoLoc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const [la,lo]=pointAt(+b.dataset.c,+b.dataset.o);useLocation(la,lo,null,'demo');
-  document.querySelectorAll('#demoLoc [data-c]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+/* 위치 고르는 방법. pick: 지도에서 둑을 눌러 고름(기본) · gps: 현재 위치에서 가장 가까운 둑.
+   지도 앱의 '내 위치' 버튼처럼, 현재 위치 모드에서 지도를 누르면 직접 선택으로 바뀐다. */
+let mode='pick';
+function setMode(m,hint){
+  mode=m; $('locBtn').setAttribute('aria-checked',String(m==='gps')); $('modePick').setAttribute('aria-checked',String(m==='pick'));
+  $('modeHint').textContent=hint!=null?hint:(m==='pick'?'지도에서 둑을 눌러 고르세요':'');
+}
+$('modePick').addEventListener('click',()=>{setMode('pick');$('locMsg').textContent=''});
 $('locBtn').addEventListener('click',()=>{
-  const btn=$('locBtn'), msg=$('locMsg');
-  if(!navigator.geolocation){msg.textContent='이 브라우저는 위치 사용 불가 · 지도의 둑을 눌러 확인';return}
-  btn.disabled=true; btn.textContent='위치 찾는 중…';
-  const done=()=>{btn.disabled=false;btn.textContent='내 위치 다시 찾기'};
+  const btn=$('locBtn'), lab=btn.querySelector('.mlab'), msg=$('locMsg');
+  msg.textContent='';
+  if(!navigator.geolocation){setMode('pick');msg.textContent='이 브라우저는 위치 사용 불가 · 지도에서 둑을 눌러 고르기';return}
+  setMode('gps','위치 찾는 중…'); btn.disabled=true; lab.textContent='찾는 중…';
+  const done=()=>{btn.disabled=false;lab.textContent='현재 위치'};
+  const fail=t=>{done();setMode('pick');msg.textContent=t};
   try{
-    navigator.geolocation.getCurrentPosition(p=>{done();useLocation(p.coords.latitude,p.coords.longitude,p.coords.accuracy,'gps')},
-      err=>{done();msg.textContent=err.code===1?'위치 권한 꺼짐 · 브라우저 설정에서 켜거나 지도의 둑을 눌러 확인':'위치를 찾지 못함 · 실외에서 다시 시도'},
+    navigator.geolocation.getCurrentPosition(p=>{done();useLocation(p.coords.latitude,p.coords.longitude,p.coords.accuracy,'gps');
+        if(spot.kind==='gps') setMode('gps','다시 누르면 위치를 새로 찾음'); else setMode('pick')},
+      err=>fail(err.code===1?'위치 권한 꺼짐 · 브라우저 설정에서 켜거나 지도에서 둑을 눌러 고르기':'위치를 찾지 못함 · 실외에서 다시 시도'),
       {enableHighAccuracy:true,timeout:15000,maximumAge:30000});
-  }catch(e){done();msg.textContent='이 화면은 위치 사용 불가 · 지도의 둑을 눌러 확인'}
+  }catch(e){fail('이 화면은 위치 사용 불가 · 지도에서 둑을 눌러 고르기')}
 });
 
 /* ============ 증산교 수위 ============ */
