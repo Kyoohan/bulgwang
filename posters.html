@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불광천 지금 · QR 홍보물</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+/* 인쇄용 QR 홍보물. A4 한 장에 하나. 사이트와 같은 미색 팔레트, 모서리 직각.
+   QR은 스캔이 잘 되도록 흰 바탕·검정 그대로 두고, 바깥 여백을 넉넉히. */
+:root{--bg:#F7F7F5;--ink:#141413;--ink-2:#5F5E5A;--rule:#CFCDC6;--accent:#2E5E6B;--over:#9E3A2B;
+  --f:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#DAD8D2;color:var(--ink);font-family:var(--f);letter-spacing:-0.02em;word-break:keep-all}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 24px;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar b{font-size:16px}
+.bar span{font-size:14px;color:var(--ink-2)}
+.bar button{margin-left:auto;height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.bar button:hover{background:var(--accent);border-color:var(--accent)}
+.sheet{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 12px 48px}
+.poster{width:210mm;height:297mm;background:var(--bg);border:1px solid var(--ink);padding:16mm 16mm 14mm;display:flex;flex-direction:column;overflow:hidden}
+.p-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:5mm;border-bottom:1px solid var(--ink)}
+.brand{display:inline-flex;align-items:center;gap:3mm;font-size:6mm;font-weight:800;letter-spacing:-0.04em}
+.brand svg{width:8mm;height:8mm}
+.p-code{font-size:3.6mm;color:var(--ink-2);font-variant-numeric:tabular-nums}
+h1{margin:10mm 0 0;font-size:15mm;line-height:1.18;font-weight:900;letter-spacing:-0.055em}
+.p-place{margin:7mm 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2mm 5mm}
+.p-place b{font-size:9mm;font-weight:800;color:var(--accent);letter-spacing:-0.04em}
+.p-place span{font-size:6mm;font-weight:600;color:var(--ink-2)}
+.p-qr{margin:9mm 0 0;align-self:flex-start;background:#fff;border:1px solid var(--ink);padding:4mm}
+.p-qr img{display:block;width:92mm;height:92mm}
+.p-what{margin-top:8mm}
+.p-lead{margin:0 0 2mm;font-size:6mm;font-weight:800}
+.p-what ul{margin:0;padding:0;list-style:none;font-size:5.4mm;font-weight:500;line-height:1.55}
+.p-what li::before{content:"";display:inline-block;width:2.2mm;height:2.2mm;margin:0 3mm 0.6mm 0;background:var(--accent)}
+.p-foot{margin-top:auto;padding-top:4mm;border-top:1px solid var(--ink);display:flex;flex-direction:column;gap:1.5mm}
+.p-warn{margin:0;font-size:4mm;font-weight:700;color:var(--over)}
+.p-url{margin:0;font-size:4.4mm;font-weight:600;color:var(--ink-2)}
+@page{size:A4;margin:0}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .sheet{display:block;padding:0}
+  .poster{border:0;break-after:page;page-break-after:always}
+  .poster:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen and (max-width:860px){.poster{zoom:.45}}
+</style>
+</head>
+<body>
+<div class="bar"><b>QR 홍보물 12장</b><span>A4 · 여백 없음 · 배경 그래픽 켜고 인쇄</span><button type="button" onclick="print()">인쇄하기</button></div>
+<main class="sheet">
+<section class="poster" aria-label="신응교 왼쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">3710L</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>신응교</b><span>왼쪽 둑 · 응암동 쪽</span></p>
+  <div class="p-qr"><img src="qr/3710L.svg" alt="신응교 왼쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="신응교 오른쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">3710R</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>신응교</b><span>오른쪽 둑 · 신사동 쪽</span></p>
+  <div class="p-qr"><img src="qr/3710R.svg" alt="신응교 오른쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="와산교 아래 왼쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">3200L</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>와산교 아래</b><span>왼쪽 둑 · 응암동 쪽</span></p>
+  <div class="p-qr"><img src="qr/3200L.svg" alt="와산교 아래 왼쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="와산교 아래 오른쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">3200R</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>와산교 아래</b><span>오른쪽 둑 · 증산동 쪽</span></p>
+  <div class="p-qr"><img src="qr/3200R.svg" alt="와산교 아래 오른쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="증산2교 왼쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">2735L</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>증산2교</b><span>왼쪽 둑 · 북가좌동 쪽</span></p>
+  <div class="p-qr"><img src="qr/2735L.svg" alt="증산2교 왼쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="증산2교 오른쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">2735R</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>증산2교</b><span>오른쪽 둑 · 증산동 쪽</span></p>
+  <div class="p-qr"><img src="qr/2735R.svg" alt="증산2교 오른쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="해담는다리 왼쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">2468L</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>해담는다리</b><span>왼쪽 둑 · 북가좌동 쪽</span></p>
+  <div class="p-qr"><img src="qr/2468L.svg" alt="해담는다리 왼쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="해담는다리 오른쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">2468R</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>해담는다리</b><span>오른쪽 둑 · 증산동 쪽</span></p>
+  <div class="p-qr"><img src="qr/2468R.svg" alt="해담는다리 오른쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="증산3교 왼쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">2135L</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>증산3교</b><span>왼쪽 둑 · 북가좌동 쪽</span></p>
+  <div class="p-qr"><img src="qr/2135L.svg" alt="증산3교 왼쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="증산3교 오른쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">2135R</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>증산3교</b><span>오른쪽 둑 · 증산동 쪽</span></p>
+  <div class="p-qr"><img src="qr/2135R.svg" alt="증산3교 오른쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="증산교 왼쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">1680L</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>증산교</b><span>왼쪽 둑 · 상암동 쪽</span></p>
+  <div class="p-qr"><img src="qr/1680L.svg" alt="증산교 왼쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+<section class="poster" aria-label="증산교 오른쪽 둑 홍보물">
+  <header class="p-top"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0" fill="none" stroke="#2E5E6B" stroke-width="2.6" stroke-linecap="round"/></svg>불광천 지금</span><span class="p-code">1680R</span></header>
+  <h1>지금 불광천,<br>이 둑은 괜찮을까?</h1>
+  <p class="p-place"><b>증산교</b><span>오른쪽 둑 · 수색동 쪽</span></p>
+  <div class="p-qr"><img src="qr/1680R.svg" alt="증산교 오른쪽 둑 화면으로 가는 QR 코드"></div>
+  <div class="p-what">
+    <p class="p-lead">QR을 찍으면</p>
+    <ul>
+      <li>실시간 증산교 수위</li>
+      <li>이 둑이 넘칠 때까지 남은 높이</li>
+      <li>홍수 때 이 둑의 위험도</li>
+    </ul>
+  </div>
+  <footer class="p-foot">
+    <p class="p-warn">공식 재난 정보가 아닙니다 · 재난문자와 현장 안내를 먼저 따르세요</p>
+    <p class="p-url">kyoohan.github.io/bulgwang</p>
+  </footer>
+</section>
+</main>
+</body>
+</html>

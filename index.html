@@ -601,6 +601,7 @@ function renderSpot(){
   $('heroTitle').textContent=title;
   $('heroLabel').textContent=spot.kind==='default'?'가장 먼저 넘치는 곳 · 증산교~신사교 2.8km'
     :spot.kind==='tap'?`지도에서 고른 둑 · 측점 ${S[k]}m`
+    :spot.kind==='qr'?`이 홍보물 자리의 둑 · 측점 ${S[k]}m`
     :`가장 가까운 둑 · 내 위치 · 측점 ${S[k]}m`+(spot.d!=null?` · 하천에서 ${Math.round(spot.d)}m`:'');
   const gi=gradeOf(main.r), G=GRADE[gi];
   $('vCap').textContent=`홍수 때 ${spot.side||sides.length===1?'이 둑':'더 위험한 '+sideName(main.b)+' 둑'}의 위험도`;
@@ -721,10 +722,11 @@ function fitAll(){
 }
 function focus(x,y,s){cancelAnimationFrame(anim);view.cx=x;view.cy=y;view.s=s||Math.max(view.s,CW/520);Object.assign(view,clampV(view))}
 const sx=x=>(x-view.cx)*view.s+CW/2, sy=y=>CH/2-(y-view.cy)*view.s;
+let atFocus=null;   // QR 주소로 연 둑. 지도가 처음 보일 때 그 자리로 확대
 function resize(){
   const r=cv.getBoundingClientRect(); if(!r.width||!r.height) return; DPR=Math.min(window.devicePixelRatio||1,2);
   const first=!CW; CW=r.width; CH=r.height; cv.width=Math.round(CW*DPR); cv.height=Math.round(CH*DPR);
-  if(first) fitAll(); else Object.assign(view,clampV(view)); drawMap();
+  if(first){fitAll(); if(atFocus) focus(atFocus[0],atFocus[1],Math.min(CW,CH)/500);} else Object.assign(view,clampV(view)); drawMap();
 }
 function drawMap(){
   if(!CW) return;
@@ -1030,7 +1032,19 @@ function showTab(){
   if(t==='live') resize(); else if(t==='sim'){drawProfile();drawLadder()}
 }
 addEventListener('hashchange',()=>{showTab();window.scrollTo({top:0,behavior:'instant'})});
-legend(); showTab(); renderSpot(); update(); drawProfile();
+/* QR 홍보물 주소: ?at=3200L → 측점 3200m 왼쪽 둑을 바로 연다. 형식이 틀리거나 구간(1680~4450m) 밖이면 무시 */
+function applyAt(){
+  const m=(new URLSearchParams(location.search).get('at')||'').toUpperCase().match(/^(\d{4})([LR])$/);
+  if(!m) return;
+  const c=+m[1]; if(c<1680||c>4450) return;
+  const b=BK.reduce((a,x)=>Math.abs(x.c-c)<Math.abs(a.c-c)?x:a);
+  Object.assign(spot,{k:kOf(c),side:m[2],chain:c,d:null,acc:null,kind:'qr'}); me=null;
+  atFocus=b[m[2]];
+  if(CW) focus(atFocus[0],atFocus[1],Math.min(CW,CH)/500);
+  st.sel=spot.k;
+  setMode('pick','QR 위치 기준 · 지도에서 다른 둑을 눌러 바꾸기');
+}
+legend(); applyAt(); showTab(); renderSpot(); update(); drawProfile();
 if(document.fonts){document.fonts.ready.then(drawMap);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>drawMap())}
 (function rise(){
   const groups=[[...document.querySelectorAll('.live-head,.now,.live-sub,.live-map')]];
