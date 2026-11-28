@@ -1,0 +1,18 @@
+name = "bulgwang-level"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# CORS를 허용할 사이트 주소 (GitHub Pages)
+ALLOWED_ORIGIN = "https://kyoohan.github.io"
+# 캐시 유지 시간(초)
+CACHE_SECONDS = "300"
+
+[observability]
+enabled = true
+
+# 5분 캐시 저장소 (무료 플랜 KV: 하루 읽기 10만·쓰기 1천 건. 5분 캐시면 쓰기는 하루 최대 288건)
+[[kv_namespaces]]
+binding = "LEVEL_CACHE"
+id = "9cab08f762994b6693d39aafac31ee22"
