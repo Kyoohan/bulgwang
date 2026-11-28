@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .now[data-tone="over"]{--tc:var(--over);border-color:var(--over)}
 .now-text{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
 .now-text>.label{font-size:14px;font-weight:600;color:var(--ink)}
-.now-big{display:flex;flex-direction:column;gap:12px}
+.now-big{display:flex;flex-direction:column;gap:28px}
 .now-state{font-weight:900;font-size:clamp(56px,5.6vw,84px);line-height:.92;letter-spacing:-0.06em;color:var(--tc);transition:color .3s}
 .now-gap{display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:500;color:var(--ink-2)}
 .now-gap b{font-size:clamp(34px,3.4vw,46px);font-weight:700;line-height:1;letter-spacing:-0.05em;color:var(--ink)}
@@ -654,7 +654,7 @@ function renderNow(sides,k,sideName){
   $('now').dataset.tone=tone; $('nowState').textContent=state; $('nowGap').innerHTML=gap; $('nowSay').textContent=say;
   $('obsLv').textContent=f2(h); $('obsCtrl').textContent=f2(T_CTRL);
   $('obsWhen').textContent=live?`${live.hm} 관측 · 10분 간격 공개`:'시연 값 · 실시간 수위 미연결';
-  const box=$('nowMeter'); box.innerHTML=ladderSVG(260,h,live?'지금':'시연 값',Hs,Hs!=null?`${f2(Hs)} 이 둑 넘침`:'',true,250);
+  const box=$('nowMeter'); box.innerHTML=ladderSVG(260,h,live?'지금':'시연 값',Hs,Hs!=null?`${f2(Hs)} 이 둑 넘침`:'',290);
   box.setAttribute('aria-label',`증산교 수위 눈금자: ${live?'지금':'시연 값'} ${f2(h)}m, 하부도로 통제 ${f2(T_CTRL)}m`+(Hs!=null?`, 이 둑 넘침 ${f2(Hs)}m`:''));
 }
 
@@ -900,8 +900,8 @@ function update(){
   $('toSim').hidden=(jumpF===null);
   drawLadder();
 }
-/* 증산교 수위 눈금자. over: 넘침 수위(없으면 null), gap: 지금 수위에서 넘침까지 남은 높이 표시 */
-function ladderSVG(W,h,curLabel,over,overLabel,gap,ph=420){
+/* 증산교 수위 눈금자. over: 넘침 수위(없으면 null), ph: 눈금자 높이(px) */
+function ladderSVG(W,h,curLabel,over,overLabel,ph=420){
   const top=26, Ht=top+ph+14, V0=6, V1=15, cl=v=>Math.min(V1,Math.max(V0,v)), y=v=>top+(V1-cl(v))/(V1-V0)*ph, gx=40, gw=28, bx=gx+gw+4, lx=bx+20;
   let s=`<svg viewBox="0 0 ${W} ${Ht}" width="${W}" height="${Ht}" xmlns="http://www.w3.org/2000/svg">`;
   s+=`<rect x="${gx}" y="${y(h)}" width="${W-gx}" height="${y(V0)-y(h)}" fill="var(--accent-soft)"/>`;
@@ -926,17 +926,12 @@ function ladderSVG(W,h,curLabel,over,overLabel,gap,ph=420){
   }
   const cy=y(h); s+=`<line x1="${gx}" x2="${W}" y1="${cy}" y2="${cy}" stroke="var(--accent)" stroke-width="2"/>`;
   s+=`<text x="${W-2}" y="${cy<top+22?cy+16:cy-7}" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--accent)">${curLabel} ${f2(h)}</text>`;
-  if(gap&&over!=null&&h<over){
-    const x=W-6, y1=cy-24, y2=y(over)+4, ty=h<T_CTRL?(cy+y(T_CTRL))/2:(cy+y(over))/2;
-    if(y1>y2) s+=`<line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-    s+=`<text x="${x-6}" y="${ty+4}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--accent)">${f2(over-h)}m 남음</text>`;
-  }
   s+=`<text x="${gx+gw}" y="${top-14}" text-anchor="end" font-size="10.5" class="m">해발 m</text>`;
   return s+'</svg>';
 }
 function drawLadder(){
   const box=$('ladder');
-  box.innerHTML=ladderSVG(Math.max(260,box.clientWidth||300),H,live&&!ovr?'지금':'넣은 값',T_OVER,`${T_OVER.toFixed(1)} 왼쪽 둑 월류 시작`,false);
+  box.innerHTML=ladderSVG(Math.max(260,box.clientWidth||300),H,live&&!ovr?'지금':'넣은 값',T_OVER,`${T_OVER.toFixed(1)} 왼쪽 둑 월류 시작`);
 }
 let ovr=false;
 function setH(v,fromUser){H=v;$('lv').value=v;if(fromUser&&live){ovr=true;$('backLive').hidden=false;$('lvWhen').textContent='해발 · 직접 넣은 값'}update()}
