@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>불광천 지금</title>
-<meta name="description" content="내 위치에서 가장 가까운 불광천 둑이 몇 년에 한 번 오는 홍수부터 넘치는지, 고등학생 팀의 HEC-RAS 시뮬레이션으로 보여 줍니다.">
+<meta name="description" content="내 위치에서 가장 가까운 불광천 둑의 홍수 위험도와, 지금 증산교 수위에서 그 둑이 넘치기까지 남은 높이를 고등학생 팀의 HEC-RAS 시뮬레이션으로 보여 줍니다.">
 <meta property="og:title" content="불광천 지금">
-<meta property="og:description" content="내 옆 불광천 둑은 몇 년 홍수부터 넘칠까. 증산교~신사교 2.8km 홍수 시뮬레이션.">
+<meta property="og:description" content="내 옆 불광천 둑의 홍수 위험도와 지금 남은 높이. 증산교~신사교 2.8km 홍수 시뮬레이션.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F7F7F5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F7F5'/%3E%3Cpath d='M4 13c4-3 8 3 12 0s8 3 12 0M4 20c4-3 8 3 12 0s8 3 12 0' fill='none' stroke='%232E5E6B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -83,13 +83,29 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
   .hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px}
   .hero-text{display:contents}
   .hero-map{grid-column:1;order:3}
-  #heroLabel{order:1} .hero h1{order:2} .verdict{order:4} .facts{order:5} .actions{order:6}
+  #heroLabel{order:1} .hero h1{order:2} .verdict{order:4} .now{order:5} .facts{order:6} .actions{order:7}
 }
 .hero h1{font-size:clamp(30px,3.7vw,46px);line-height:1.24}
 .verdict{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:6px}
 .verdict-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-.big{font-family:var(--f-sans);font-weight:600;font-size:clamp(88px,10vw,132px);line-height:.8;letter-spacing:-0.065em;color:var(--vc,var(--over));margin-right:4px}
-.big-tail{font-family:var(--f-sans);font-weight:600;font-size:clamp(19px,2vw,23px);line-height:1.35;letter-spacing:-0.03em;max-width:15em}
+.big{font-family:var(--f-sans);font-weight:700;font-size:clamp(48px,5.6vw,72px);line-height:1;letter-spacing:-0.05em;color:var(--vc,var(--over))}
+.big-tail{font-family:var(--f-sans);font-weight:500;font-size:clamp(16px,1.5vw,18px);line-height:1.6;letter-spacing:-0.02em;max-width:30em}
+.big-tail b{font-weight:700}
+/* 위험도 눈금: 관심 → 매우 위험. 미세먼지 등급표처럼 넷 중 어디인지 한눈에. */
+.grades{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.grades li{font-size:12.5px;font-weight:600;color:var(--ink-3);border-top:4px solid var(--rule);padding-top:6px;transition:border-color .4s var(--ease),color .3s}
+.grades li.on{color:var(--gc);border-top-color:var(--gc)}
+/* 지금 이곳: 실시간 수위와 고른 둑을 묶은 계산 */
+.now{border:1px solid var(--ink);padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.now[data-tone="over"]{border-color:var(--over);box-shadow:inset 4px 0 0 var(--over)}
+.now[data-tone="ctrl"]{box-shadow:inset 4px 0 0 var(--low)}
+.now-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.now-num{font-weight:600;font-size:clamp(40px,4.6vw,56px);line-height:1;letter-spacing:-0.055em;font-variant-numeric:tabular-nums}
+.now-unit{font-weight:500;font-size:20px;color:var(--ink-2)}
+.now-cap{font-weight:600;font-size:15.5px;letter-spacing:-0.025em;flex-basis:100%}
+.now[data-tone="over"] .now-num,.now[data-tone="over"] .now-cap{color:var(--over)}
+.now-say{font-size:14.5px;max-width:34em}
+.meter svg{display:block;width:100%;height:auto;overflow:visible}
 .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-2)}
 .facts li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:7.5em 1fr;gap:12px}
 .facts li .label{padding-top:3px}
@@ -240,9 +256,18 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
         <p class="label" id="heroLabel">불광천 증산교 ~ 신사교 · 2.8km</p>
         <h1 id="heroTitle">불광천에서 가장 먼저 넘치는 곳은 와산교 아래 왼쪽 둑입니다</h1>
         <div class="verdict" id="verdict">
-          <div class="verdict-line"><span class="big num" id="vNum">30</span><span class="big-tail" id="vTail">년에 한 번 오는 홍수부터 넘칩니다</span></div>
+          <p class="label" id="vCap">이 둑의 홍수 위험도</p>
+          <div class="verdict-line"><span class="big" id="vNum">매우 위험</span></div>
+          <ol class="grades" id="grades" aria-hidden="true"></ol>
+          <p class="big-tail" id="vTail"></p>
           <p class="label" id="vCond">지금 하천 상태 · 한강도 함께 불어날 때</p>
         </div>
+        <section class="now" id="now" aria-labelledby="nowLabel" aria-live="polite">
+          <p class="label" id="nowLabel">지금 이곳 · 시연 값</p>
+          <div class="now-head" id="nowHead"></div>
+          <div class="meter" id="nowMeter" role="img"></div>
+          <p class="now-say" id="nowSay"></p>
+        </section>
         <ul class="facts" id="facts"></ul>
         <div class="actions">
           <button class="btn" id="locBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><path d="M8 0.8v2.4M8 12.8v2.4M0.8 8h2.4M12.8 8h2.4" stroke="currentColor" stroke-width="1.5"/></svg>내 위치에서 보기</button>
@@ -259,7 +284,7 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
 
       <div class="hero-map">
         <div class="mapbox" id="mapbox">
-          <canvas id="map" role="img" aria-label="불광천 주변 지도. 둑을 처음 넘치는 홍수 크기에 따라 색칠했고, 와산교 아래 왼쪽 둑이 가장 진합니다."></canvas>
+          <canvas id="map" role="img" aria-label="불광천 주변 지도. 둑을 홍수 위험도(관심, 주의, 위험, 매우 위험)에 따라 색칠했고, 와산교 아래 왼쪽 둑이 매우 위험입니다."></canvas>
           <div class="mapctl">
             <button type="button" id="zin" aria-label="확대">+</button>
             <button type="button" id="zout" aria-label="축소">−</button>
@@ -410,6 +435,8 @@ footer .f-text{grid-column:6 / span 7;font-size:13.5px;color:var(--ink-2);displa
         <div><dt class="label">홍수 크기</dt><dd>2000년 보고서의 빈도별 홍수량(20~100년)과 그 연장(200년). 한강이 함께 불어나는 경우는 증산교 수위를 13.54m로, 불광천만 불어나는 경우는 보고서의 빈도별 수위로 놓았습니다.</dd></div>
         <div><dt class="label">하천 거칠기</dt><dd>2026년 8월 답사에서 본 갈대, 인공섬, 징검다리를 Cowan 방법(USGS WSP 2339)으로 점수화해 추정했습니다. 단면 평균 0.048로, 2000년 계획값 0.030보다 큽니다.</dd></div>
         <div><dt class="label">지도</dt><dd>국토지리정보원 2025 수치지도. 불광천 중심선에 측점을 맞췄고, 다리 7곳에서 −3~+5m 안으로 맞았습니다. 둑선은 중심선에서 보고서 하천 폭의 절반만큼 떨어뜨려 그렸습니다. 지도에 건물이 비어 있는 곳은 받지 않은 도엽입니다.</dd></div>
+        <div><dt class="label">위험도 등급</dt><dd>둑이 처음 넘치는 홍수 크기로 나눴습니다. 30년 홍수 이하에서 넘치면 매우 위험, 50~80년 홍수면 위험, 100~200년 홍수면 주의, 200년 홍수에도 넘치지 않으면 관심입니다. ‘30년 홍수’는 30년마다 한 번 온다는 뜻이 아니라 해마다 30분의 1 확률로 온다는 뜻이라, 10년 안에 한 번 이상 올 확률(30년 홍수는 약 29%)을 함께 적었습니다. 관심은 안전하다는 뜻이 아닙니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리는 경우에는 넘칠 수 있습니다.</dd></div>
+        <div><dt class="label">지금 이곳</dt><dd>고른 둑이 넘치기 시작하는 증산교 수위를 불광천만 불어난 경우의 계산(20~200년 홍수)에서 직선으로 보간해 구하고, 지금 증산교 수위와의 차이를 보여 줍니다. 한강이 함께 불어 증산교 수위가 높아진 경우에는 상류가 이보다 낮게 차므로, 이 값은 실제보다 일찍 경고하는 쪽입니다. 홍수 예보가 아니며, 비가 얼마나 더 올지는 반영하지 않습니다.</dd></div>
         <div><dt class="label">수위 기준</dt><dd>하부도로 통제 9.20m는 2023년 보도, 평소 6.90m는 2021~2022년 관측 화면의 값입니다. 실시간 연결 때 서울시 공개 자료의 통제수위로 바꿉니다.</dd></div>
       </dl>
     </div>
@@ -467,9 +494,27 @@ function firstOver(bank,k,key){
   for(let f=0;f<F.length;f++) if(B[k]-W[f][k]<0) return {f};
   return {min:B[k]-W[F.length-1][k]};
 }
-const FCOL=['#6E2519','#8A2E21','#A3412D','#BE5E3F','#D07F5C','#E3AE8E'];
-const NOCOL='#9A9890';
-function colOf(r){return r.f!==undefined?FCOL[r.f]:NOCOL}
+/* 위험도 등급: 둑이 처음 넘치는 홍수 크기로 나눈다. 0 관심 · 1 주의 · 2 위험 · 3 매우 위험
+   기준(30년 이하 / 50~80년 / 100~200년 / 200년에도 안 넘침)은 10년 안에 한 번 이상 올 확률로
+   29% 이상 / 12~18% / 5~10% / 5% 미만에 해당한다. */
+const GRADE=[
+  {n:'관심', c:'#8C8A83', span:'200년 홍수에도 안 넘침'},
+  {n:'주의', c:'#9C7220', span:'100~200년 홍수부터 넘침'},
+  {n:'위험', c:'#B4562F', span:'50~80년 홍수부터 넘침'},
+  {n:'매우 위험', c:'#7E271B', span:'30년 홍수 이하부터 넘침'}];
+const NOCOL=GRADE[0].c;
+function gradeOf(r){if(r.f===undefined)return 0;const T=+F[r.f];return T<=30?3:T<=80?2:1}
+function colOf(r){const g=gradeOf(r);return g?GRADE[g].c:NOCOL}
+const p10=T=>Math.round((1-Math.pow(1-1/T,10))*100);  // 10년 안에 한 번 이상 올 확률(%)
+const overTxt=r=>r.f!==undefined?`${F[r.f]}년 홍수부터 넘침`:`200년 홍수 때 물까지 ${f2(r.min)}m`;
+/* 이 둑이 넘치기 시작하는 증산교 수위. 불광천만 불어난 경우(OWN)의 계산을 직선 보간.
+   {h} 범위 안에서 넘침 · {below} 20년 홍수 수위에서 이미 넘침 · {none} 200년 홍수 수위까지 안 넘침 */
+function overStage(bank,k){
+  const B=bank==='L'?LB:RB, W=D.ws.n2026_own, g=OWN.map((_,i)=>B[k]-W[i][k]);
+  if(g[0]<=0) return {below:OWN[0]};
+  for(let i=1;i<OWN.length;i++) if(g[i]<=0) return {h:OWN[i-1]+g[i-1]/(g[i-1]-g[i])*(OWN[i]-OWN[i-1])};
+  return {none:OWN[OWN.length-1], min:g[g.length-1]};
+}
 
 /* ============ 첫 화면: 위치와 판정 ============ */
 let mcond='han';
@@ -489,35 +534,77 @@ function renderSpot(){
   $('heroLabel').textContent=spot.kind==='default'?'불광천 증산교 ~ 신사교 · 2.8km'
     :spot.kind==='tap'?`지도에서 고른 지점 · 측점 ${S[k]}m`
     :`${spot.kind==='demo'?'둘러보기 위치':'내 위치'} · 측점 ${S[k]}m`+(spot.d!=null?` · 하천에서 ${Math.round(spot.d)}m`:'');
-  if(main.r.f!==undefined){
-    $('vNum').textContent=F[main.r.f]; $('vTail').textContent='년에 한 번 오는 홍수부터 넘칩니다';
-    $('verdict').style.setProperty('--vc',main.r.f<=2?'var(--over)':'var(--flood)');
+  const gi=gradeOf(main.r), G=GRADE[gi];
+  $('vCap').textContent=`${spot.side||sides.length===1?'이 둑':'더 위험한 '+sideName(main.b)+' 둑'}의 홍수 위험도`;
+  $('vNum').textContent=G.n; $('verdict').style.setProperty('--vc',G.c);
+  $('grades').innerHTML=GRADE.map((g,i)=>`<li class="${i===gi?'on':''}" style="--gc:${g.c}">${g.n}</li>`).join('');
+  if(main.r.f!==undefined){const T=+F[main.r.f];
+    $('vTail').innerHTML=`<b>${T}년 홍수</b>부터 넘칩니다. ${T}년마다 한 번 오는 홍수가 아니라, 해마다 ${T}분의 1 확률로 올 수 있는 홍수입니다. 앞으로 10년 안에 한 번 이상 올 확률은 <b>약 ${p10(T)}%</b>입니다.`;
   }else{
-    $('vNum').textContent='200'; $('vTail').textContent=`년 홍수 때도 넘치지 않습니다. 물까지 ${f2(main.r.min)}m 남습니다`;
-    $('verdict').style.setProperty('--vc','var(--ink)');
+    $('vTail').innerHTML=`200년 홍수에도 넘치지 않는 것으로 계산됐고, 그때 물까지 <b>${f2(main.r.min)}m</b> 남습니다. 안전하다는 뜻은 아닙니다. 계산하지 않은 더 큰 비나 다리·갈대에 쓰레기가 걸리면 달라질 수 있습니다.`;
   }
   $('vCond').textContent=`${spot.side?'':sideName(main.b)+' 둑 · '}지금 하천 상태 · ${mcond==='han'?'한강도 함께 불어날 때':'불광천만 불어날 때'}`;
   const li=[];
   for(const b of sides){
     const r=firstOver(b,k,other);
-    li.push(`<li><span class="label">${mcond==='han'?'불광천만':'한강도 함께'}</span><span>${sides.length>1?sideName(b)+' 둑은 ':''}${r.f!==undefined?`<b class="over-t">${F[r.f]}년 홍수</b>부터 넘칩니다.`:`200년 홍수 때도 물까지 ${f2(r.min)}m 남습니다.`}</span></li>`);
+    li.push(`<li><span class="label">${mcond==='han'?'불광천만 불어나면':'한강도 함께면'}</span><span>${sides.length>1?sideName(b)+' 둑 ':''}<b style="color:${colOf(r)}">${GRADE[gradeOf(r)].n}</b> · ${overTxt(r)}</span></li>`);
   }
   for(const b of sides){
     const score=j=>{const r=firstOver(b,j,key);return r.f!==undefined?r.f:F.length+Math.max(0,r.min)};
     let w=k; for(let j=0;j<N;j++) if(Math.abs(S[j]-spot.chain)<=150 && score(j)<score(w)) w=j;
     if(w!==k){const r=firstOver(b,w,key);
-      li.push(`<li><span class="label">150m 안</span><span>같은 ${sideName(b)} 둑 ${place(S[w])}(측점 ${S[w]}m)는 ${r.f!==undefined?`<b class="over-t">${F[r.f]}년 홍수</b>부터 넘칩니다.`:`200년 홍수 때 물까지 ${f2(r.min)}m 남습니다.`}</span></li>`);}
+      li.push(`<li><span class="label">150m 안</span><span>같은 ${sideName(b)} 둑 ${place(S[w])}(측점 ${S[w]}m)는 <b style="color:${colOf(r)}">${GRADE[gradeOf(r)].n}</b> · ${overTxt(r)}</span></li>`);}
   }
-  if(H>=T_SIM){
-    const o=ownAt(H);
-    for(const b of sides){const v=(b==='L'?LB:RB)[k]-o.ws[k];
-      li.push(`<li><span class="label">지금 수위</span><span>증산교 ${f2(H)}m일 때 ${sides.length>1?sideName(b)+' 둑은 ':''}${v<0?`<b class="over-t">물이 둑보다 ${f2(-v)}m 높습니다.</b>`:`물까지 ${f2(v)}m 남습니다.`}</span></li>`);}
-  }else{
-    li.push(`<li><span class="label">지금 수위</span><span>증산교 ${f2(H)}m. 계산한 가장 작은 홍수보다 낮아 이 둑의 물높이는 말할 수 없습니다.</span></li>`);
-  }
+  renderNow(sides,k,sideName);
   if(spot.d!=null && spot.d>150) li.unshift(`<li><span class="label">거리</span><span>하천에서 약 ${Math.round(spot.d)}m 떨어진 곳입니다. 넘친 물이 여기까지 오는지는 계산하지 않았습니다.</span></li>`);
   $('facts').innerHTML=li.join('');
   drawMap();
+}
+
+/* 지금 이곳: 고른 둑이 넘치는 증산교 수위와 지금 수위의 차이 */
+function renderNow(sides,k,sideName){
+  // 양쪽 둑이면 더 낮은 수위에서 넘치는 쪽
+  const os=sides.map(b=>({b,o:overStage(b,k)})).map(x=>({...x,v:x.o.h??(x.o.below!=null?x.o.below-1e-6:99)}));
+  os.sort((a,b)=>a.v-b.v); const {b,o}=os[0], who=sides.length>1?`${sideName(b)} 둑`:'이 둑';
+  const src=live&&!ovr?`지금 이곳 · 증산교 ${live.hm} 관측`:live?'지금 이곳 · 직접 넣은 수위로 가정':'지금 이곳 · 시연 값 (실시간 수위 미연결)';
+  $('nowLabel').textContent=src;
+  const now=$('now'), Hs=o.h??o.below??null;
+  let head, say, tone='base';
+  const TOP=OWN[OWN.length-1];
+  if(Hs==null && H>TOP){
+    tone='over';
+    head=`<span class="now-cap">지금 증산교 수위(${f2(H)}m)는 계산한 가장 큰 홍수(200년, ${f2(TOP)}m)보다 높습니다</span>`;
+    say=`이 범위는 모델이 다루지 않아 ${who}도 넘칠 수 있습니다. 둑 주변 낮은 곳과 지하 공간을 피하고, 재난문자와 구청 안내를 따르세요.`;
+  }else if(Hs!=null && H>=Hs){
+    tone='over';
+    head=`<span class="now-cap">지금 증산교 수위(${f2(H)}m)면 ${who}을 넘는 것으로 계산됩니다</span>`;
+    say='둑 주변 낮은 곳과 지하 공간을 피하고, 재난문자와 구청 안내를 따르세요.';
+  }else if(Hs!=null){
+    const gap=Hs-H;
+    head=`<span class="now-num">${f2(gap)}</span><span class="now-unit">m</span><span class="now-cap">더 오르면 ${who}을 넘습니다</span>`;
+    say=`증산교 수위가 ${o.below!=null?`${f2(o.below)}m 이하`:`${f2(Hs)}m`}가 되면 ${who}에서 물이 넘는 것으로 계산했습니다. 지금은 ${f2(H)}m입니다.`;
+  }else{
+    head=`<span class="now-cap">증산교가 200년 홍수 수위(${f2(o.none)}m)까지 올라도 ${who}은 넘치지 않는 것으로 계산됩니다</span>`;
+    say=`그때도 물까지 ${f2(o.min)}m 남습니다. 지금 증산교는 ${f2(H)}m입니다.`;
+  }
+  if(tone!=='over'&&H>=T_CTRL){tone='ctrl';say+=' 하부도로 통제 수위를 넘었습니다. 하천 산책로로 내려가지 마세요.'}
+  now.dataset.tone=tone; $('nowHead').innerHTML=head; $('nowSay').textContent=say;
+  drawMeter(Hs,o);
+}
+function drawMeter(Hs,o){
+  const box=$('nowMeter'), W=Math.max(240,box.clientWidth||320), Ht=58, V0=6, V1=14.5, x=v=>8+(Math.min(Math.max(v,V0),V1)-V0)/(V1-V0)*(W-16), y0=24;
+  const top=Hs??o.none, warn=Hs!=null;
+  let s=`<svg viewBox="0 0 ${W} ${Ht}" width="${W}" height="${Ht}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<rect x="8" y="${y0}" width="${W-16}" height="8" fill="var(--rule)"/>`;
+  s+=`<rect x="8" y="${y0}" width="${Math.max(0,x(H)-8)}" height="8" fill="var(--accent)"/>`;
+  const mark=(v,label,col,anchor,up)=>{const X=x(v);
+    return `<line x1="${X}" x2="${X}" y1="${y0-4}" y2="${y0+12}" stroke="${col}" stroke-width="1.6"/>`+
+      `<text x="${X}" y="${up?y0-9:y0+27}" text-anchor="${anchor}" font-size="11.5" font-weight="600" style="fill:${col}">${label}</text>`};
+  s+=mark(T_CTRL,`통제 ${f2(T_CTRL)}`,'var(--low)','middle',false);
+  s+=mark(top,`${warn?'넘침':'200년 홍수'} ${f2(top)}`,warn?'var(--over)':'var(--ink-2)',x(top)>W-60?'end':'middle',false);
+  s+=mark(H,`${live&&!ovr?'지금':'넣은 값'} ${f2(H)}`,'var(--accent)',x(H)<50?'start':'middle',true);
+  box.innerHTML=s+'</svg>';
+  box.setAttribute('aria-label',`증산교 수위 막대: 지금 ${f2(H)}m, 하부도로 통제 ${f2(T_CTRL)}m, ${warn?'이 둑 넘침':'200년 홍수'} ${f2(top)}m`);
 }
 
 /* ============ 지도 ============ */
@@ -632,9 +719,8 @@ document.querySelectorAll('input[name=mcond]').forEach(i=>i.addEventListener('ch
 function legend(){
   const key='n2026_'+mcond, used=new Set();
   for(let k=0;k<N;k++) for(const b of ['L','R']){const r=firstOver(b,k,key); if(r.f!==undefined) used.add(r.f)}
-  const items=[...used].sort((a,b)=>a-b).map(f=>`<span><i class="sw" style="background:${FCOL[f]}"></i>${F[f]}년 홍수부터</span>`);
-  items.push(`<span><i class="sw" style="background:${NOCOL};height:2px"></i>200년까지 안 넘침</span>`);
-  $('legend').innerHTML=`<p class="label">둑 색: 처음 넘치는 홍수 크기</p>${items.join('')}`;
+  const items=GRADE.map((g,i)=>`<span title="${g.span}"><i class="sw" style="background:${g.c};${i?'':'height:2px'}"></i>${g.n}</span>`).reverse();
+  $('legend').innerHTML=`<p class="label">둑 색: 홍수 위험도</p>${items.join('')}`;
 }
 
 /* 위치 */
@@ -746,7 +832,7 @@ function applyLive(){
   if(!live) return;
   const c=parseFloat(live.control); T_CTRL=isFinite(c)&&c>0?c:T_CTRL_DEFAULT;
   $('tickCtrl').dataset.v=T_CTRL; $('tickCtrl').textContent=`하부도로 통제 ${f2(T_CTRL)}`;
-  const t=new Date(live.time), age=(Date.now()-t)/60000, hm=isNaN(t)?live.time:kstLabel(t), fresh=age<CONFIG.staleMin;
+  const t=new Date(live.time), age=(Date.now()-t)/60000, hm=isNaN(t)?live.time:kstLabel(t), fresh=age<CONFIG.staleMin; live.hm=hm;
   setFeed(fresh?'live':'stale', fresh?`실시간 · ${hm} 관측`:`관측이 ${Math.round(age)}분 늦음 · ${hm}`);
   $('lvWhen').textContent=`해발 · ${hm} 관측`; $('lvLabel').textContent='다른 수위로 가정해 보기 (해발 m)';
   if(!ovr){H=live.level;$('lv').value=H} update();
@@ -825,7 +911,7 @@ new ResizeObserver(()=>{const w=$('profile').clientWidth;if(w!==w0){w0=w;drawPro
 legend(); update(); drawProfile();
 if(document.fonts){document.fonts.ready.then(drawMap);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>drawMap())}
 (function rise(){
-  const groups=[[...document.querySelectorAll('#heroLabel,.hero h1,#verdict,#facts,.actions')]];
+  const groups=[[...document.querySelectorAll('#heroLabel,.hero h1,#verdict,#now,#facts,.actions')]];
   document.querySelectorAll('section.block .sec-head').forEach(h=>groups.push([...h.children,h.nextElementSibling].filter(Boolean)));
   const all=[];
   groups.forEach(g=>g.forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--i',i);all.push(el)}));
