@@ -86,11 +86,11 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 실시간 탭: 제목 + 위치 버튼 / 왼쪽(지금 상태 · 위험도 · 증산교 수위) + 오른쪽 지도 */
-.live{padding-top:40px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px}
+.live{padding-top:24px;padding-bottom:72px;display:flex;flex-direction:column;gap:20px}
 .live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
 .lh-title{display:flex;flex-direction:column;gap:6px;min-width:0}
 .lh-title .label{font-size:14px;font-weight:500}
-.live-head h1{font-size:clamp(30px,3.4vw,44px);line-height:1.15;font-weight:800;letter-spacing:-0.045em}
+.live-head h1{font-size:clamp(28px,3vw,38px);line-height:1.15;font-weight:800;letter-spacing:-0.045em}
 .actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:0}
 .locrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .demo{display:contents}
@@ -108,19 +108,19 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .msg{font-size:14px;border-left:2px solid var(--low);padding:2px 0 2px 12px;color:var(--ink)}
 .msg:empty{display:none}
 
-.live-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
-.live-main{display:flex;flex-direction:column;gap:24px;min-width:0}
+.live-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+.live-main{display:flex;flex-direction:column;gap:20px;min-width:0}
 /* 지금 상태: 실시간 증산교 수위와 고른 둑이 넘치는 수위를 묶은 판정. 위험도 등급과 다른 색 체계(안전=물빛). */
-.now{--tc:var(--accent);background:var(--map-bg);border:1px solid var(--ink);box-shadow:inset 6px 0 0 var(--tc);padding:36px 28px 30px 44px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;transition:box-shadow .3s}
+.now{--tc:var(--accent);background:var(--map-bg);border:1px solid var(--ink);box-shadow:inset 6px 0 0 var(--tc);padding:24px 20px 20px 36px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;transition:box-shadow .3s}
 .now[data-tone="ctrl"]{--tc:var(--low)}
 .now[data-tone="flood"]{--tc:var(--flood)}
 .now[data-tone="over"]{--tc:var(--over);border-color:var(--over)}
-.now-text{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0}
+.now-text{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
 .now-text>.label{font-size:14px;font-weight:600;color:var(--ink)}
-.now-big{display:flex;flex-direction:column;gap:20px}
-.now-state{font-weight:900;font-size:clamp(72px,8vw,120px);line-height:.92;letter-spacing:-0.06em;color:var(--tc);transition:color .3s}
-.now-gap{display:flex;flex-direction:column;gap:4px;font-size:17px;font-weight:500;color:var(--ink-2)}
-.now-gap b{font-size:clamp(40px,4.4vw,60px);font-weight:700;line-height:1;letter-spacing:-0.05em;color:var(--ink)}
+.now-big{display:flex;flex-direction:column;gap:12px}
+.now-state{font-weight:900;font-size:clamp(56px,5.6vw,84px);line-height:.92;letter-spacing:-0.06em;color:var(--tc);transition:color .3s}
+.now-gap{display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:500;color:var(--ink-2)}
+.now-gap b{font-size:clamp(34px,3.4vw,46px);font-weight:700;line-height:1;letter-spacing:-0.05em;color:var(--ink)}
 .now-gap small{font-size:.45em;font-weight:500;color:var(--ink-2);margin-left:4px;letter-spacing:0}
 .now-say{font-size:15px;font-weight:600;color:var(--tc)}
 .now-say:empty{display:none}
@@ -128,11 +128,11 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .now-key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
 .now-ladder svg{display:block}
 
-.live-sub{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
-.verdict{border:1px solid var(--rule-2);padding:24px 26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.live-sub{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.verdict{border:1px solid var(--rule-2);padding:18px 22px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .verdict>.label{font-size:13.5px}
 .verdict-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
-.big{font-family:var(--f-sans);font-weight:800;font-size:clamp(28px,2.8vw,36px);line-height:1.1;letter-spacing:-0.045em;color:var(--vc,var(--over))}
+.big{font-family:var(--f-sans);font-weight:800;font-size:clamp(24px,2.3vw,30px);line-height:1.1;letter-spacing:-0.045em;color:var(--vc,var(--over))}
 .v-key{font-size:16px;font-weight:700;letter-spacing:-0.02em}
 .big-tail{font-size:14px;color:var(--ink-2);line-height:1.6;display:flex;flex-wrap:wrap;row-gap:2px}
 .big-tail span+span::before{content:"·";margin:0 8px;color:var(--ink-3)}
@@ -141,20 +141,21 @@ button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .grades{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .grades li{font-size:12.5px;font-weight:600;color:var(--ink-3);border-top:5px solid var(--rule);padding-top:6px;transition:border-color .4s var(--ease),color .3s}
 .grades li.on{color:var(--gc);border-top-color:var(--gc)}
-.facts{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--rule)}
-.facts li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;display:grid;grid-template-columns:8em 1fr;gap:12px}
+.facts{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid var(--rule)}
+.facts li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;display:grid;grid-template-columns:8em 1fr;gap:12px}
 .facts li:last-child{border-bottom:0}
 .facts li .label{padding-top:2px}
 .facts b{font-weight:700}
 .over-t{color:var(--over);font-weight:600}
-.obs{border:1px solid var(--rule-2);padding:24px 26px;display:flex;flex-direction:column;gap:6px}
+.obs{border:1px solid var(--rule-2);padding:18px 22px;display:flex;flex-direction:column;gap:4px}
 .obs .label{font-size:13.5px}
-.obs-v{font-size:44px;font-weight:700;letter-spacing:-0.05em;line-height:1.1}
+.obs-v{font-size:38px;font-weight:700;letter-spacing:-0.05em;line-height:1.1}
 .obs-v small{font-size:20px;font-weight:500;color:var(--ink-2);margin-left:4px;letter-spacing:0}
 .obs p:not(.label):not(.obs-v){font-size:14px;color:var(--ink-2)}
 
 /* 지도 */
 .live-map{display:flex;flex-direction:column;min-width:0}
+.live-map .mapbox{flex:1;aspect-ratio:auto}
 .mapbox{position:relative;border:1px solid var(--ink);background:var(--map-bg);aspect-ratio:4/5;min-height:340px;touch-action:none;overflow:hidden}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
 .mapbox canvas:active{cursor:grabbing}
@@ -190,7 +191,7 @@ fieldset>.seg{align-self:flex-start;max-width:100%}
   .live-main{display:contents}
   .now{order:1} .live-map{order:2} .live-sub{order:3}
   .live-sub{grid-template-columns:minmax(0,1fr)}
-  .mapbox{aspect-ratio:1/1.05}
+  .live-map .mapbox{flex:none;aspect-ratio:1/1.05}
 }
 @media (max-width:600px){
   .wrap{padding:0 18px}
@@ -660,7 +661,7 @@ function renderNow(sides,k,sideName){
   $('now').dataset.tone=tone; $('nowState').textContent=state; $('nowGap').innerHTML=gap; $('nowSay').textContent=say;
   $('obsLv').textContent=f2(h); $('obsCtrl').textContent=f2(T_CTRL);
   $('obsWhen').textContent=live?`${live.hm} 관측 · 10분 간격 공개`:'시연 값 · 실시간 수위 미연결';
-  const box=$('nowMeter'); box.innerHTML=ladderSVG(280,h,live?'지금':'시연 값',Hs,Hs!=null?`${f2(Hs)} 이 둑 넘침`:'',true);
+  const box=$('nowMeter'); box.innerHTML=ladderSVG(260,h,live?'지금':'시연 값',Hs,Hs!=null?`${f2(Hs)} 이 둑 넘침`:'',true,250);
   box.setAttribute('aria-label',`증산교 수위 눈금자: ${live?'지금':'시연 값'} ${f2(h)}m, 하부도로 통제 ${f2(T_CTRL)}m`+(Hs!=null?`, 이 둑 넘침 ${f2(Hs)}m`:''));
 }
 
@@ -898,14 +899,15 @@ function update(){
   drawLadder();
 }
 /* 증산교 수위 눈금자. over: 넘침 수위(없으면 null), gap: 지금 수위에서 넘침까지 남은 높이 표시 */
-function ladderSVG(W,h,curLabel,over,overLabel,gap){
-  const top=30, ph=420, Ht=top+ph+14, V0=6, V1=15, cl=v=>Math.min(V1,Math.max(V0,v)), y=v=>top+(V1-cl(v))/(V1-V0)*ph, gx=40, gw=28, bx=gx+gw+4, lx=bx+20;
+function ladderSVG(W,h,curLabel,over,overLabel,gap,ph=420){
+  const top=26, Ht=top+ph+14, V0=6, V1=15, cl=v=>Math.min(V1,Math.max(V0,v)), y=v=>top+(V1-cl(v))/(V1-V0)*ph, gx=40, gw=28, bx=gx+gw+4, lx=bx+20;
   let s=`<svg viewBox="0 0 ${W} ${Ht}" width="${W}" height="${Ht}" xmlns="http://www.w3.org/2000/svg">`;
   s+=`<rect x="${gx}" y="${y(h)}" width="${W-gx}" height="${y(V0)-y(h)}" fill="var(--accent-soft)"/>`;
   const ov=over==null?V1:over;
   for(const [a,b,c] of [[V0,T_CTRL,'--ink-3'],[T_CTRL,T_SIM,'--low'],[T_SIM,ov,'--flood'],[ov,V1,'--over']]) if(b>a) s+=`<rect x="${bx}" y="${y(b)}" width="5" height="${y(a)-y(b)}" fill="var(${c})"/>`;
   s+=`<rect x="${gx}" y="${y(V1)}" width="${gw}" height="${ph}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>`;
   for(let i=0;i<=(V1-V0)*10;i++){const v=V0+i/10,yy=y(v),m=i%10===0,hh=i%5===0;
+    if(!m&&!hh&&ph<300) continue;  // 낮은 눈금자는 0.5m 눈금까지만
     s+=`<line x1="${gx}" x2="${gx+(m?gw:hh?gw*.6:gw*.3)}" y1="${yy}" y2="${yy}" stroke="var(--ink)" stroke-width="${m?1:.6}"/>`;
     if(m) s+=`<text x="${gx-7}" y="${yy+4}" text-anchor="end" font-size="11.5" class="m">${v}</text>`;}
   const marks=[[OWN[5],`${f2(OWN[5])} 200년 홍수`,'m'],[13.54,'13.54 계획홍수위','ink'],[OWN[4],`${f2(OWN[4])} 100년 홍수`,'m'],
