@@ -609,7 +609,7 @@ function renderSpot(){
   const sp=a=>a.map(t=>`<span>${t}</span>`).join('');
   if(main.r.f!==undefined){const T=+F[main.r.f];
     $('vKey').textContent=`${T}년 홍수부터 넘침`;
-    $('vTail').innerHTML=sp([`10년 안 발생 확률 <b>약 ${p10(T)}%</b>`,`${T}년마다 1번이 아니라 해마다 1/${T} 확률`]);
+    $('vTail').innerHTML=sp([`10년 안 발생 확률 <b>약 ${p10(T)}%</b>`]);
   }else{
     $('vKey').textContent='200년 홍수에도 안 넘침';
     $('vTail').innerHTML=sp(gi?[`그때 여유 <b>${f2(main.r.min)}m</b>`,`여유고 기준 ${FREEBOARD}m 미만`,'막힘·더 큰 비 미반영']
